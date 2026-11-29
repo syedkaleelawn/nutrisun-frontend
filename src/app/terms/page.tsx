@@ -62,9 +62,9 @@ export default function TermsPage() {
           <Section title="6. Prices and payment">
             <p>Current prices are displayed in Indian Rupees. The total payable amount is the displayed plan price multiplied by the selected quantity, together with any applicable tax or charge disclosed before payment.</p>
             <div className="rounded-2xl border border-[#F7DE9D] bg-[#F7DE9D]/25 p-4">
-              <p>UPI ID: <span className="font-medium text-[#22222B]">nutrisun@kvb</span></p>
+              <p>UPI ID: <span className="font-medium text-[#22222B]">mswstatic.1450091826006249@kvbupi</span></p>
               <p>Bank: Karur Vysya Bank</p>
-              <p>Account holder: NutriSun Foods (OPC) Private Limited</p>
+              <p>UPI name: NutriSun Foods (OPC) Private Limited</p>
             </div>
             <p>Customers must verify the recipient and amount before authorising payment. NutriSun will never request a UPI PIN, banking password or one-time password.</p>
             <p>A debit is not itself approval. The purchase remains subject to verification and approval. NutriSun normally reviews a paid request within a few hours, but this is an indicative service period rather than a guaranteed approval time.</p>
