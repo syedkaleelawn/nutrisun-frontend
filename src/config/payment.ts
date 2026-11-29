@@ -6,7 +6,7 @@ export interface PaymentConfig {
 }
 
 export const PAYMENT_CONFIG: PaymentConfig = {
-  accountHolder: 'MSWIPE',
+  accountHolder: 'NutriSun Foods',
   upiId: 'mswstatic.1450091826006249@kvbupi',
   qrAssetPath: '/KVB_MERCHANT_QR.svg',
   instruction:
