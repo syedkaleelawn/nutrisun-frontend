@@ -16,13 +16,39 @@ import {
   Search,
   Truck,
   Utensils,
+  UserMinus,
 } from 'lucide-react';
+import DeliveryCustomerAttrition from '@/components/DeliveryCustomerAttrition';
 
 const localDate = () => {
   const now = new Date();
   const offset = now.getTimezoneOffset() * 60_000;
   return new Date(now.getTime() - offset).toISOString().split('T')[0];
 };
+
+
+type DeliveryTab = 'run-sheet' | 'attrition';
+
+function DeliveryViewTabs({
+  activeTab,
+  onChange,
+}: {
+  activeTab: DeliveryTab;
+  onChange: (tab: DeliveryTab) => void;
+}) {
+  return (
+    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#B0BE8C]/30 pb-2">
+      <button type="button" onClick={() => onChange('run-sheet')}
+        className={`min-h-[44px] shrink-0 rounded-2xl px-4 text-xs flex items-center gap-2 transition-colors ${activeTab === 'run-sheet' ? 'bg-[#B0BE8C] text-[#22222B]' : 'text-[#22222B]/75 hover:bg-[#B0BE8C]/20'}`}>
+        <Truck className="h-4 w-4" /> Delivery Run Sheet
+      </button>
+      <button type="button" onClick={() => onChange('attrition')}
+        className={`min-h-[44px] shrink-0 rounded-2xl px-4 text-xs flex items-center gap-2 transition-colors ${activeTab === 'attrition' ? 'bg-[#B0BE8C] text-[#22222B]' : 'text-[#22222B]/75 hover:bg-[#B0BE8C]/20'}`}>
+        <UserMinus className="h-4 w-4" /> Customer Attrition
+      </button>
+    </div>
+  );
+}
 
 export default function DeliveryDashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -34,6 +60,7 @@ export default function DeliveryDashboard() {
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState<DeliveryTab>('run-sheet');
 
   useEffect(() => {
     if (!authLoading && (!user || (user.role !== 'delivery' && user.role !== 'admin'))) {
@@ -124,8 +151,18 @@ export default function DeliveryDashboard() {
     );
   }
 
+  if (activeTab === 'attrition') {
+    return (
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-8 space-y-4 sm:space-y-6 w-full max-w-full">
+        <DeliveryViewTabs activeTab={activeTab} onChange={setActiveTab} />
+        <DeliveryCustomerAttrition />
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-8 space-y-4 sm:space-y-6 w-full max-w-full">
+      <DeliveryViewTabs activeTab={activeTab} onChange={setActiveTab} />
       <div className="glass-card rounded-3xl p-5 sm:p-8 border border-[#B0BE8C]/35 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
