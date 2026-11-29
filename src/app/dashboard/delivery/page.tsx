@@ -113,7 +113,7 @@ export default function DeliveryDashboard() {
     return (
       delivery.customer_name.toLowerCase().includes(query) ||
       delivery.delivery_address.toLowerCase().includes(query) ||
-      (delivery.google_maps_plus_code || '').toLowerCase().includes(query) ||
+      (delivery.google_maps_location || '').toLowerCase().includes(query) ||
       delivery.customer_phone.includes(searchTerm) ||
       delivery.customer_secondary_phone?.includes(searchTerm)
     );
@@ -278,13 +278,13 @@ export default function DeliveryDashboard() {
                   <span className="break-words">{item.delivery_address}</span>
                 </div>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.google_maps_plus_code || item.delivery_address)}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.google_maps_location || item.delivery_address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#741B22] hover:underline"
                 >
                   <MapPin className="w-4 h-4 shrink-0" />
-                  {item.google_maps_plus_code ? `Plus Code: ${item.google_maps_plus_code}` : 'Open in Google Maps'}
+                  {item.google_maps_location ? `Map Coordinates: ${item.google_maps_location}` : 'Open in Google Maps'}
                 </a>
                 <div className="flex items-start gap-1.5 text-xs text-[#741B22]">
                   <Phone className="w-4 h-4 text-slate-400 shrink-0" />
