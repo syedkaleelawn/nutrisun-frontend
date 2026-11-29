@@ -1410,7 +1410,7 @@ export default function CustomerDashboard() {
                       </div>
                       <div className="space-y-1 text-slate-600">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium">Account Holder:</span>
+                          <span className="font-medium">UPI Name:</span>
                           <strong className="text-[#22222B]">{PAYMENT_CONFIG.accountHolder}</strong>
                         </div>
                         <div className="flex items-center justify-between gap-2">
@@ -1535,7 +1535,7 @@ export default function CustomerDashboard() {
               </div>
               <div className="space-y-1 text-slate-600">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium">Account Holder:</span>
+                  <span className="font-medium">UPI Name:</span>
                   <strong className="text-[#22222B]">{PAYMENT_CONFIG.accountHolder}</strong>
                 </div>
                 <div className="flex items-center justify-between gap-2">
