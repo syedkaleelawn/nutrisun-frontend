@@ -1703,15 +1703,15 @@ export default function AdminDashboard() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Google Maps Map Coordinates</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Google Maps Coordinates</label>
               <input
                 type="text"
                 value={newCustMapLocation}
                 onChange={(e) => setNewCustMapLocation(e.target.value)}
-                placeholder="e.g. X55M+FRR Narasingam, Tamil Nadu"
+                placeholder="e.g. 9.969901359265375, 78.1676253957567"
                 className="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[#B0BE8C]/40 text-base sm:text-xs font-medium text-[#22222B] focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
               />
-              <p className="mt-1 text-[10px] text-slate-500">Paste the Map Coordinates shown in Google Maps. Leave blank if it is not yet available.</p>
+              <p className="mt-1 text-[10px] text-slate-500">Paste the latitude and longitude from Google Maps, separated by a comma. Leave blank if unavailable.</p>
             </div>
 
             <div className="flex gap-2">
