@@ -718,6 +718,8 @@ export const kitchenApi = {
 export const deliveryApi = {
   getSheet: (params: { date?: string; shift?: MealSlot }) =>
     api.get<DeliverySheetResponse>('/delivery/sheet', { params }),
+  getCustomerAttrition: (month: string) =>
+    api.get<{ selected_month: string; following_month: string; count: number; customers: CustomerAttritionItem[] }>('/delivery/customer-attrition', { params: { month } }),
 };
 
 export const adminApi = {
