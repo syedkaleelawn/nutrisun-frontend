@@ -139,7 +139,7 @@ export default function AdminDashboard() {
   const [staffName, setStaffName] = useState('');
   const [staffPhone, setStaffPhone] = useState('');
   const [staffPassword, setStaffPassword] = useState('');
-  const [staffRole, setStaffRole] = useState<'chef' | 'delivery'>('chef');
+  const [staffRole, setStaffRole] = useState<'admin' | 'chef' | 'delivery'>('chef');
   const [creatingStaff, setCreatingStaff] = useState(false);
 
   // Create/Edit Plan Modal
@@ -1236,8 +1236,8 @@ export default function AdminDashboard() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-[#22222B]">Kitchen & Logistics Staff</h2>
-              <p className="text-xs text-slate-500">Staff registration is private. Only Admin can create Chef and Delivery accounts.</p>
+              <h2 className="text-base font-semibold text-[#22222B]">Staff Accounts</h2>
+              <p className="text-xs text-slate-500">Account creation is private. Only an administrator can create Administrator, Chef, and Delivery accounts.</p>
             </div>
             <button
               onClick={() => setShowStaffModal(true)}
@@ -1737,20 +1737,20 @@ export default function AdminDashboard() {
       {resetCust && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-[100] overflow-y-auto">
           <div className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-[#B0BE8C]/40 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto overscroll-contain my-auto">
-            <h3 className="text-lg font-semibold text-[#22222B]">Set Temporary Password</h3>
+            <h3 className="text-lg font-semibold text-[#22222B]">Set Password</h3>
             <p className="text-xs text-slate-500">
               Customer: {resetCust.name} ({resetCust.phone}). Customer must change it upon next login.
             </p>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Temporary Password (min 6 chars)</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">New Password (min 6 chars)</label>
               <input
                 type="password"
                 required
                 minLength={6}
                 value={tempPassword}
                 onChange={(e) => setTempPassword(e.target.value)}
-                placeholder="Temporary password"
+                placeholder="New password"
                 className="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[#B0BE8C]/40 text-base sm:text-xs font-medium text-[#22222B] focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
               />
             </div>
@@ -1779,15 +1779,16 @@ export default function AdminDashboard() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-[100] overflow-y-auto">
           <div className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-[#B0BE8C]/40 shadow-2xl space-y-3 text-xs max-h-[90dvh] overflow-y-auto overscroll-contain my-auto">
             <h3 className="text-lg font-semibold text-[#22222B]">Create Staff Account</h3>
-            <p className="text-slate-500">Private staff provisioning for Chef or Delivery Rider.</p>
+            <p className="text-slate-500">Create an Administrator, Chef, or Delivery account.</p>
 
             <div>
               <label className="block font-medium mb-1 text-[#22222B]">Role</label>
               <select
                 value={staffRole}
-                onChange={(e) => setStaffRole(e.target.value as any)}
+                onChange={(e) => setStaffRole(e.target.value as 'admin' | 'chef' | 'delivery')}
                 className="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[#B0BE8C]/40 font-medium text-[#22222B] focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
               >
+                <option value="admin">Administrator</option>
                 <option value="chef">Chef</option>
                 <option value="delivery">Delivery Person</option>
               </select>
@@ -1852,7 +1853,7 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-[#B0BE8C]/40 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto overscroll-contain my-auto">
             <h3 className="text-lg font-semibold text-[#22222B]">Set Temporary Password</h3>
             <p className="text-xs text-slate-500">
-              Staff Member: {resetStaffMember.name} ({resetStaffMember.phone}, {resetStaffMember.role}). They must change this password on next login.
+              Staff Member: {resetStaffMember.name} ({resetStaffMember.phone}, {resetStaffMember.role}). This password can be used immediately and will remain valid until it is reset again.
             </p>
 
             <div>
@@ -1880,7 +1881,7 @@ export default function AdminDashboard() {
                 disabled={savingStaffTempPass}
                 className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl bg-[#F7DE9D] hover:bg-[#F7DE9D]/80 border border-[#F7DE9D] text-[#22222B] text-xs font-semibold shadow-sm transition-colors flex items-center justify-center"
               >
-                {savingStaffTempPass ? 'Setting...' : 'Set Temp Password'}
+                {savingStaffTempPass ? 'Setting...' : 'Set Password'}
               </button>
             </div>
           </div>
