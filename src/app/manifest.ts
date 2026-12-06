@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'NutriSun — Healthy Tasty Daily',
+    name: 'NutriSun — Tasty Healthy Daily',
     short_name: 'NutriSun',
     description: 'Fresh subscription meals with convenient doorstep delivery.',
     start_url: '/',
@@ -25,3 +25,4 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
+

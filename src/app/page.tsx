@@ -28,12 +28,9 @@ export default function EntryPage() {
   const [loginPassword, setLoginPassword] = useState('');
 
   // Register form state
-  const [regFirstName, setRegFirstName] = useState('');
-  const [regLastName, setRegLastName] = useState('');
+  const [regName, setRegName] = useState('');
   const [regPhone, setRegPhone] = useState('');
-  const [regAddressLine1, setRegAddressLine1] = useState('');
-  const [regAddressLine2, setRegAddressLine2] = useState('');
-  const [regPincode, setRegPincode] = useState('');
+  const [regAddress, setRegAddress] = useState('');
   const [regPassword, setRegPassword] = useState('');
 
   // State
@@ -86,13 +83,9 @@ export default function EntryPage() {
 
     try {
       const newUser = await register(
-        regFirstName.trim(),
-        regLastName.trim(),
+        regName.trim(),
         regPhone.trim(),
-        regAddressLine1.trim(),
-        regAddressLine2.trim(),
-        'Madurai',
-        regPincode.trim(),
+        regAddress.trim(),
         regPassword
       );
       setSuccess('Registration successful! Redirecting to your dashboard...');
@@ -150,11 +143,11 @@ export default function EntryPage() {
               className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-md hover:scale-105 transition-transform duration-300"
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#22222B]">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#22222B] uppercase">
             NUTRISUN
           </h1>
-          <p className="text-xs font-medium text-[#741B22] italic tracking-wider">
-            Healthy Tasty Daily
+          <p className="text-xs font-bold text-[#741B22] italic tracking-wider">
+            Tasty Healthy Daily
           </p>
           <p className="text-[11px] sm:text-xs text-[#22222B]/70 mt-1.5 font-medium px-2">
             Fresh subscription meals, delivered daily
@@ -172,17 +165,14 @@ export default function EntryPage() {
                 setError(null);
                 setSuccess(null);
               }}
-              className={`flex-1 min-h-[52px] py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 min-h-[44px] py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
                 mode === 'login'
                   ? 'bg-white text-[#B92F25] shadow-xs border border-[#B0BE8C]/30'
                   : 'text-[#22222B]/70 hover:text-[#22222B]'
               }`}
             >
               <LogIn className="w-4 h-4 shrink-0" />
-              <span className="flex flex-col items-start leading-tight">
-                <span>Existing Customer</span>
-                <span className="text-[10px] font-medium opacity-75">Sign In</span>
-              </span>
+              Sign In
             </button>
             <button
               type="button"
@@ -191,17 +181,14 @@ export default function EntryPage() {
                 setError(null);
                 setSuccess(null);
               }}
-              className={`flex-1 min-h-[52px] py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 min-h-[44px] py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
                 mode === 'register'
                   ? 'bg-white text-[#B92F25] shadow-xs border border-[#B0BE8C]/30'
                   : 'text-[#22222B]/70 hover:text-[#22222B]'
               }`}
             >
               <UserPlus className="w-4 h-4 shrink-0" />
-              <span className="flex flex-col items-start leading-tight">
-                <span>New Customer</span>
-                <span className="text-[10px] font-medium opacity-75">Sign Up</span>
-              </span>
+              Register
             </button>
           </div>
 
@@ -209,7 +196,7 @@ export default function EntryPage() {
             <div className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-[#B92F25] shrink-0 mt-0.5" />
               <div className="break-words min-w-0">
-                <p className="font-medium">Attention</p>
+                <p className="font-bold">Attention</p>
                 <p className="text-rose-700 mt-0.5">{error}</p>
               </div>
             </div>
@@ -226,7 +213,7 @@ export default function EntryPage() {
             /* LOGIN FORM */
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1.5">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1.5">
                   Phone Number
                 </label>
                 <div className="relative">
@@ -237,13 +224,13 @@ export default function EntryPage() {
                     value={loginPhone}
                     onChange={(e) => setLoginPhone(e.target.value)}
                     placeholder="e.g. 9876543213"
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium transition-all text-[#22222B]"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold transition-all text-[#22222B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1.5">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
@@ -254,7 +241,7 @@ export default function EntryPage() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium transition-all text-[#22222B]"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold transition-all text-[#22222B]"
                   />
                 </div>
               </div>
@@ -262,7 +249,7 @@ export default function EntryPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-semibold text-xs shadow-md shadow-[#B92F25]/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 mt-2"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-black text-xs shadow-md shadow-[#B92F25]/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 mt-2"
               >
                 {submitting ? 'Authenticating...' : 'Sign In to NutriSun'}
               </button>
@@ -270,7 +257,7 @@ export default function EntryPage() {
               <div className="mt-3 text-center">
                 <p className="text-[11px] text-slate-500">
                   Forgot password?{' '}
-                  <span className="font-medium text-[#741B22]">
+                  <span className="font-bold text-[#741B22]">
                     Contact an administrator to verify identity and get a temporary password.
                   </span>
                 </p>
@@ -279,59 +266,25 @@ export default function EntryPage() {
           ) : (
             /* REGISTRATION FORM */
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
-              <div
-                role="note"
-                className="rounded-2xl border border-[#F7DE9D] bg-[#F7DE9D]/30 p-3.5 text-xs text-[#22222B] flex items-start gap-2.5"
-              >
-                <AlertCircle className="w-4 h-4 text-[#B92F25] shrink-0 mt-0.5" />
-                <p>
-                  Before placing your first order, please contact Customer Care to confirm that delivery is feasible for your location.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="signup-first-name" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">
-                    First Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      id="signup-first-name"
-                      name="first_name"
-                      type="text"
-                      autoComplete="given-name"
-                      required
-                      value={regFirstName}
-                      onChange={(e) => setRegFirstName(e.target.value)}
-                      placeholder="First name"
-                      className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="signup-last-name" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">
-                    Last Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      id="signup-last-name"
-                      name="last_name"
-                      type="text"
-                      autoComplete="family-name"
-                      required
-                      value={regLastName}
-                      onChange={(e) => setRegLastName(e.target.value)}
-                      placeholder="Last name"
-                      className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]"
-                    />
-                  </div>
+              <div>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1">
+                  Full Name
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required
+                    value={regName}
+                    onChange={(e) => setRegName(e.target.value)}
+                    placeholder="Your Name"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold text-[#22222B]"
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1">
                   Phone Number
                 </label>
                 <div className="relative">
@@ -342,51 +295,33 @@ export default function EntryPage() {
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
                     placeholder="e.g. 9876543214"
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold text-[#22222B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="signup-address-line-1" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">
-                  Address Line 1
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1">
+                  Delivery Address
                 </label>
                 <div className="relative">
                   <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 -translate-y-1/2" />
                   <textarea
-                    id="signup-address-line-1"
-                    name="address_line_1"
                     required
                     rows={2}
-                    value={regAddressLine1}
-                    onChange={(e) => setRegAddressLine1(e.target.value)}
-                    placeholder="Plot/flat no., floor, building, street and landmark"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B] resize-none"
+                    value={regAddress}
+                    onChange={(e) => setRegAddress(e.target.value)}
+                    placeholder="Full residential / work delivery address"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold text-[#22222B] resize-none"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label htmlFor="signup-address-line-2" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">Address Line 2</label>
-                <input id="signup-address-line-2" name="address_line_2" type="text" required value={regAddressLine2} onChange={(e) => setRegAddressLine2(e.target.value)} placeholder="Area name" className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]" />
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="signup-city" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">City</label>
-                  <input id="signup-city" name="city" type="text" required readOnly value="Madurai" className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-slate-50 text-base sm:text-xs font-medium text-[#22222B]" />
-                </div>
-                <div>
-                  <label htmlFor="signup-pincode" className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">Pincode</label>
-                  <input id="signup-pincode" name="pincode" type="text" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={regPincode} onChange={(e) => setRegPincode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6-digit pincode" className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]" />
-                </div>
                 <p className="text-[10px] text-slate-400 mt-0.5">
-                  Contact an administrator to update this address later.
+                  Note: Contact an administrator to update this address later.
                 </p>
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold tracking-wider text-[#22222B]/70 mb-1">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-[#22222B]/70 mb-1">
                   Password (min. 6 chars)
                 </label>
                 <div className="relative">
@@ -398,7 +333,7 @@ export default function EntryPage() {
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-medium text-[#22222B]"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl border border-[#B0BE8C]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C] text-base sm:text-xs font-bold text-[#22222B]"
                   />
                 </div>
               </div>
@@ -406,9 +341,9 @@ export default function EntryPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-semibold text-xs shadow-md shadow-[#B92F25]/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 mt-2"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-black text-xs shadow-md shadow-[#B92F25]/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 mt-2"
               >
-                {submitting ? 'Registering...' : 'Create Account'}
+                {submitting ? 'Registering...' : 'Create Customer Account'}
               </button>
             </form>
           )}
@@ -422,14 +357,14 @@ export default function EntryPage() {
             <div className="flex items-center gap-3 mb-4 text-[#741B22]">
               <KeyRound className="w-7 h-7 text-[#741B22] shrink-0" />
               <div>
-                <h3 className="text-lg font-semibold text-[#22222B]">Password Change Required</h3>
+                <h3 className="text-lg font-black text-[#22222B]">Password Change Required</h3>
                 <p className="text-xs text-slate-500">You logged in using a temporary password. Please set your new password.</p>
               </div>
             </div>
 
             <form onSubmit={handleChangePasswordSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#22222B] mb-1">New Password (min 6 chars)</label>
+                <label className="block text-xs font-bold text-[#22222B] mb-1">New Password (min 6 chars)</label>
                 <input
                   type="password"
                   required
@@ -437,14 +372,14 @@ export default function EntryPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new permanent password"
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#B0BE8C]/40 text-base sm:text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#B0BE8C]/40 text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={changingPass}
-                className="w-full min-h-[44px] py-3 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-semibold text-xs transition-all shadow-md"
+                className="w-full min-h-[44px] py-3 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-black text-xs transition-all shadow-md"
               >
                 {changingPass ? 'Updating...' : 'Set Permanent Password & Continue'}
               </button>
@@ -455,6 +390,3 @@ export default function EntryPage() {
     </div>
   );
 }
-
-
-

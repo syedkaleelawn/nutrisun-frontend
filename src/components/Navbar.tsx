@@ -13,16 +13,14 @@ import {
   Calendar,
   LogOut,
   LogIn,
+  UserPlus,
   Menu,
   X,
   ChefHat,
+  Sparkles,
   ChevronRight,
   KeyRound,
   ChevronDown,
-  UsersRound,
-  House,
-  CreditCard,
-  MessageSquareHeart,
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -58,9 +56,8 @@ export default function Navbar() {
   const getNavLinks = () => {
     if (!user) {
       return [
-        { label: 'Home', href: 'https://nutrisun.cloud/', icon: House },
-        { label: 'Menu', href: '/menu', icon: Calendar },
-        { label: 'Pricing', href: '/pricing', icon: CreditCard },
+        { label: 'Sign In', href: '/login', icon: LogIn },
+        { label: 'Register', href: '/register', icon: UserPlus },
       ];
     }
 
@@ -80,14 +77,12 @@ export default function Navbar() {
           { label: 'Monthly Menu', href: '/dashboard/menu', icon: Calendar },
           { label: 'Kitchen View', href: '/dashboard/chef', icon: ChefHat },
           { label: 'Logistics View', href: '/dashboard/delivery', icon: Truck },
-          { label: 'Customer View', href: '/dashboard/customer-view', icon: UsersRound },
         ];
       case 'customer':
       default:
         return [
           { label: 'My Subscriptions', href: '/dashboard/customer', icon: CalendarDays },
           { label: 'Monthly Menu', href: '/dashboard/menu', icon: Calendar },
-          { label: 'Feedback', href: '/dashboard/feedback', icon: MessageSquareHeart },
         ];
     }
   };
@@ -117,7 +112,7 @@ export default function Navbar() {
       case 'customer':
       default:
         return {
-          badge: 'bg-[#B0BE8C]/30 text-[#22222B] border-[#B0BE8C]',
+          badge: 'bg-[#B0BE8C]/30 text-[#3F4D25] border-[#B0BE8C]',
           ring: 'ring-[#B0BE8C]',
           dot: 'bg-[#B0BE8C]',
         };
@@ -128,14 +123,14 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-2 sm:top-3 z-50 px-2.5 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full transition-all">
+      <header className="sticky top-2 sm:top-3 z-50 px-2.5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-all">
         <div className="glass-panel rounded-2xl sm:rounded-full border border-[#B0BE8C]/35 shadow-lg shadow-black/5 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-all">
           {/* Logo & Brand */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 xl:shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
             <div className="relative shrink-0">
               <Image
                 src="/nutrisun-logo.png"
-                alt="NutriSun — Healthy Tasty Daily"
+                alt="NutriSun — Tasty Healthy Daily"
                 width={48}
                 height={48}
                 priority
@@ -144,18 +139,21 @@ export default function Navbar() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-semibold text-base sm:text-xl md:text-2xl tracking-wider text-[#22222B] truncate">
+                <span className="font-black text-base sm:text-xl md:text-2xl tracking-wider text-[#22222B] uppercase truncate">
                   NUTRISUN
                 </span>
+                <span className="hidden min-[380px]:inline-block px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest bg-[#F7DE9D] text-[#22222B] rounded-full border border-[#F7DE9D]/80 shadow-2xs shrink-0">
+                  Fresh
+                </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-[#741B22] font-medium tracking-wider -mt-0.5 italic hidden sm:block">
-                Healthy Tasty Daily
+              <p className="text-[10px] sm:text-[11px] text-[#741B22] font-bold tracking-wider -mt-0.5 italic hidden sm:block">
+                Tasty Healthy Daily
               </p>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className={`hidden xl:flex items-center min-w-0 ${user?.role === 'admin' ? 'gap-0.5' : 'gap-1 xl:gap-2'}`}>
+          <nav className="hidden xl:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = pathname === link.href;
@@ -163,11 +161,9 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 min-h-[44px] whitespace-nowrap ${
-                    user?.role === 'admin' ? 'px-2.5 2xl:px-3.5' : 'px-4'
-                  } ${
+                  className={`relative px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 flex items-center gap-1.5 min-h-[44px] ${
                     isActive
-                      ? 'text-[#22222B] font-semibold bg-[#B0BE8C] border border-[#B0BE8C] shadow-xs'
+                      ? 'text-[#22222B] font-extrabold bg-[#B0BE8C] border border-[#B0BE8C] shadow-xs'
                       : 'text-[#22222B]/75 hover:text-[#B92F25] hover:bg-[#B0BE8C]/20'
                   }`}
                 >
@@ -186,7 +182,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions / User Profile Ring & Account Menu */}
-          <div className="hidden xl:flex items-center gap-1 2xl:gap-2 shrink-0">
+          <div className="hidden xl:flex items-center gap-2">
             {user ? (
               <div className="relative flex items-center gap-1 pl-2 border-l border-[#B0BE8C]/40" ref={accountMenuRef}>
                 {/* Account Trigger Button */}
@@ -198,13 +194,13 @@ export default function Navbar() {
                   className="flex items-center gap-2 p-1.5 rounded-2xl hover:bg-[#B0BE8C]/20 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#741B22]/30 group"
                   title="Account Options"
                 >
-                  <div className="text-right hidden 2xl:block">
-                    <div className="text-xs font-medium text-[#22222B] leading-tight flex items-center justify-end gap-1">
+                  <div className="text-right hidden lg:block">
+                    <div className="text-xs font-bold text-[#22222B] leading-tight flex items-center justify-end gap-1">
                       <span>{user.name}</span>
                     </div>
                     <div className="flex items-center justify-end gap-1 mt-0.5">
                       <span
-                        className={`text-[9px] font-semibold px-2 py-0.5 rounded-full border tracking-wide ${roleTheme.badge}`}
+                        className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border tracking-wide ${roleTheme.badge}`}
                       >
                         {user.role}
                       </span>
@@ -214,7 +210,7 @@ export default function Navbar() {
                   {/* Avatar with Status Ring Indicator */}
                   <div className="relative">
                     <div
-                      className={`w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#22222B] font-semibold text-xs ring-2 ${roleTheme.ring} ring-offset-2 ring-offset-[#F3F5F4] shadow-xs border border-[#B0BE8C]/30`}
+                      className={`w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#22222B] font-black text-xs ring-2 ${roleTheme.ring} ring-offset-2 ring-offset-[#F3F5F4] shadow-xs border border-[#B0BE8C]/30`}
                     >
                       {user.name ? user.name.slice(0, 2).toUpperCase() : 'NS'}
                     </div>
@@ -257,10 +253,10 @@ export default function Navbar() {
                 {accountMenuOpen && (
                   <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-[#B0BE8C]/40 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                     <div className="px-3 py-2 border-b border-slate-100 mb-1">
-                      <div className="text-xs font-semibold text-[#22222B] truncate">{user.name}</div>
+                      <div className="text-xs font-black text-[#22222B] truncate">{user.name}</div>
                       <div className="text-[11px] text-slate-500 truncate">{user.phone}</div>
                       <span
-                        className={`inline-block mt-1 text-[9px] font-semibold px-2 py-0.5 rounded-full border ${roleTheme.badge}`}
+                        className={`inline-block mt-1 text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${roleTheme.badge}`}
                       >
                         {user.role}
                       </span>
@@ -272,7 +268,7 @@ export default function Navbar() {
                         setAccountMenuOpen(false);
                         setShowChangePasswordModal(true);
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#22222B] hover:bg-[#B0BE8C]/20 rounded-xl transition-colors min-h-[38px] text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#22222B] hover:bg-[#B0BE8C]/20 rounded-xl transition-colors min-h-[38px] text-left"
                     >
                       <KeyRound className="w-4 h-4 text-[#741B22] shrink-0" />
                       <span>Change Password</span>
@@ -284,7 +280,7 @@ export default function Navbar() {
                         setAccountMenuOpen(false);
                         logout();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#B92F25] hover:bg-[#B92F25]/10 rounded-xl transition-colors min-h-[38px] text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#B92F25] hover:bg-[#B92F25]/10 rounded-xl transition-colors min-h-[38px] text-left"
                     >
                       <LogOut className="w-4 h-4 shrink-0" />
                       <span>Sign Out</span>
@@ -293,13 +289,20 @@ export default function Navbar() {
                 )}
               </div>
             ) : (
-              <div className="flex items-center">
+              <div className="flex items-center gap-2">
                 <Link
-                  href="/"
-                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#B92F25] hover:bg-[#741B22] rounded-xl shadow-md transition-all duration-200 min-h-[44px]"
+                  href="/login"
+                  className="flex items-center gap-1 px-4 py-2 text-xs font-bold text-[#22222B] hover:text-[#B92F25] hover:bg-[#B0BE8C]/20 rounded-xl transition-all min-h-[44px]"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-[#F7DE9D]" />
-                  Sign in / Sign up
+                  <LogIn className="w-3.5 h-3.5" />
+                  Log In
+                </Link>
+                <Link
+                  href="/register"
+                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#B92F25] hover:bg-[#741B22] rounded-xl shadow-md transition-all duration-200 min-h-[44px]"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#F7DE9D]" />
+                  Get Started
                 </Link>
               </div>
             )}
@@ -328,7 +331,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium min-h-[44px] transition-all ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold min-h-[44px] transition-all ${
                     isActive
                       ? 'bg-[#B0BE8C] text-[#22222B] shadow-sm'
                       : 'text-[#22222B] hover:bg-[#B0BE8C]/20'
@@ -348,15 +351,15 @@ export default function Navbar() {
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-3 p-2.5 bg-white/80 rounded-2xl border border-[#B0BE8C]/30">
                     <div
-                      className={`w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-[#22222B] font-medium shrink-0 ring-2 ${roleTheme.ring}`}
+                      className={`w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-[#22222B] font-bold shrink-0 ring-2 ${roleTheme.ring}`}
                     >
                       {user.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold text-[#22222B] truncate">{user.name}</div>
+                      <div className="text-xs font-black text-[#22222B] truncate">{user.name}</div>
                       <div className="text-[11px] text-slate-500 truncate">{user.phone}</div>
                       <span
-                        className={`inline-block mt-0.5 text-[9px] font-semibold px-2 py-0.5 rounded-full border ${roleTheme.badge}`}
+                        className={`inline-block mt-0.5 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${roleTheme.badge}`}
                       >
                         {user.role}
                       </span>
@@ -369,7 +372,7 @@ export default function Navbar() {
                         setMobileMenuOpen(false);
                         setShowChangePasswordModal(true);
                       }}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-[#22222B] bg-white hover:bg-slate-50 border border-[#B0BE8C]/40 rounded-xl transition-colors min-h-[44px]"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-[#22222B] bg-white hover:bg-slate-50 border border-[#B0BE8C]/40 rounded-xl transition-colors min-h-[44px]"
                     >
                       <KeyRound className="w-4 h-4 text-[#741B22]" />
                       <span>Change Password</span>
@@ -380,7 +383,7 @@ export default function Navbar() {
                         setMobileMenuOpen(false);
                         logout();
                       }}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-[#B92F25] bg-[#B92F25]/10 hover:bg-[#B92F25]/20 rounded-xl transition-colors min-h-[44px]"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-[#B92F25] bg-[#B92F25]/10 hover:bg-[#B92F25]/20 rounded-xl transition-colors min-h-[44px]"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sign Out</span>
@@ -388,14 +391,22 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                <div>
+                <div className="grid grid-cols-2 gap-2">
                   <Link
-                    href="/"
+                    href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#B92F25] px-3 py-3 text-center text-xs font-medium text-white shadow-md transition-all hover:bg-[#741B22] min-h-[44px]"
+                    className="flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-[#22222B] bg-[#DCE5CC] hover:bg-[#B0BE8C] border border-[#B0BE8C] rounded-xl text-center transition-colors min-h-[44px]"
                   >
                     <LogIn className="w-3.5 h-3.5" />
-                    Sign in / Sign up
+                    Log In
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-white bg-[#B92F25] hover:bg-[#741B22] rounded-xl text-center shadow-md transition-all min-h-[44px]"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" />
+                    Register
                   </Link>
                 </div>
               )}
@@ -420,5 +431,3 @@ export default function Navbar() {
     </>
   );
 }
-
-
