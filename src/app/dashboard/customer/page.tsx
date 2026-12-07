@@ -90,6 +90,7 @@ export default function CustomerDashboard() {
   const [purchaseQuantityInput, setPurchaseQuantityInput] = useState('1');
   const purchaseQuantity = Math.min(5, Math.max(1, Number.parseInt(purchaseQuantityInput, 10) || 1));
   const [buying, setBuying] = useState(false);
+  const [mealStartDates, setMealStartDates] = useState<Record<string, string>>({});
   const [purchaseSuccessData, setPurchaseSuccessData] = useState<{
     subscription_id: number;
     plan_name: string;
@@ -184,6 +185,24 @@ export default function CustomerDashboard() {
     }
   }, [user?.id, user?.role, user?.instructions_accepted]);
 
+  useEffect(() => {
+    if (!user || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get('paypur');
+    const subscriptionId = Number(params.get('subscription_id') || 0);
+    if (!result) return;
+
+    window.history.replaceState({}, '', window.location.pathname);
+    if (result === 'success' && subscriptionId > 0) {
+      setNotification('Payment confirmed. Your subscription and meal schedule are now active.');
+      customerApi.getPayPurPaymentStatus(subscriptionId)
+        .then(() => loadData(true))
+        .catch(() => loadData(true));
+    } else {
+      setNotification('Payment was not completed. You can try the purchase again.');
+    }
+  }, [user?.id]);
+
   const formatShiftName = (shifts?: string) => {
     if (!shifts) return 'Standard Meals';
     const clean = shifts.toLowerCase().trim();
@@ -206,6 +225,17 @@ export default function CustomerDashboard() {
     if (lower.includes('breakfast or dinner')) return 'OR_SIMPLE';
     return 'FIXED';
   };
+
+  const purchaseMealTypes = (() => {
+    if (!selectedPlanToBuy) return [] as string[];
+    const shifts = chosenMealOption || selectedPlanToBuy.shifts || '';
+    return shifts
+      .split(',')
+      .map((shift) => shift.trim().toLowerCase())
+      .filter((shift, index, all) =>
+        ['breakfast', 'lunch', 'dinner'].includes(shift) && all.indexOf(shift) === index
+      );
+  })();
 
   const checkMealIsOnTime = (dateStr: string, slot: string) => {
     try {
@@ -239,19 +269,36 @@ export default function CustomerDashboard() {
       alert('Please select your preferred meal combination before proceeding to payment.');
       return;
     }
+    const selectedShifts = chosenMealOption || selectedPlanToBuy.shifts || '';
+    const mealTypes = selectedShifts
+      .split(',')
+      .map((shift) => shift.trim().toLowerCase())
+      .filter((shift, index, all) =>
+        ['breakfast', 'lunch', 'dinner'].includes(shift) && all.indexOf(shift) === index
+      );
+    const missingDate = mealTypes.find((shift) => !mealStartDates[shift]);
+    if (missingDate) {
+      alert(`Please choose the ${missingDate} start date before proceeding to payment.`);
+      return;
+    }
 
     setBuying(true);
     try {
-      const res = await customerApi.buyPlan(
+      const purchase = await customerApi.buyPlan(
         selectedPlanToBuy.id,
         chosenMealOption || undefined,
         purchaseQuantity
       );
-      setPurchaseSuccessData(res.data);
-      await loadData(true);
+      const payment = await customerApi.initPayPurPayment(
+        purchase.data.subscription_id,
+        Object.fromEntries(mealTypes.map((shift) => [shift, mealStartDates[shift]]))
+      );
+      if (!payment.data.pay_url) {
+        throw new Error('Payment gateway did not return a checkout link.');
+      }
+      window.location.assign(payment.data.pay_url);
     } catch (err: any) {
-      alert(err.response?.data?.error || 'Failed to initiate plan purchase.');
-    } finally {
+      alert(err.response?.data?.error || err.message || 'Failed to initiate secure payment.');
       setBuying(false);
     }
   };
@@ -360,6 +407,7 @@ export default function CustomerDashboard() {
     setActivePaymentModalSub(null);
     setDynamicQrUrl('');
     setPurchaseQuantityInput('1');
+    setMealStartDates({});
   };
 
   const activePaymentDetails = useMemo(() => {
@@ -1365,6 +1413,32 @@ export default function CustomerDashboard() {
                   </div>
                 )}
 
+                {purchaseMealTypes.length > 0 && (
+                  <div className="space-y-2 rounded-2xl border border-[#B0BE8C]/40 bg-[#F3F5F4] p-3.5">
+                    <div>
+                      <p className="text-xs font-semibold text-[#22222B]">Choose delivery start dates</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">Select a start date separately for each meal type.</p>
+                    </div>
+                    <div className={`grid gap-2 ${purchaseMealTypes.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
+                      {purchaseMealTypes.map((mealType) => (
+                        <label key={mealType} className="space-y-1">
+                          <span className="block text-[11px] font-medium capitalize text-[#22222B]">{mealType}</span>
+                          <input
+                            type="date"
+                            min={currentISTDate}
+                            required
+                            value={mealStartDates[mealType] || ''}
+                            onChange={(event) =>
+                              setMealStartDates((current) => ({ ...current, [mealType]: event.target.value }))
+                            }
+                            className="min-h-[44px] w-full rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-xs text-[#22222B] outline-none focus:border-[#741B22] focus:ring-2 focus:ring-[#741B22]/15"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex gap-2">
                   <button
                     onClick={handleClosePaymentModal}
@@ -1377,7 +1451,7 @@ export default function CustomerDashboard() {
                     disabled={buying}
                     className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl bg-[#B92F25] text-white text-xs font-semibold shadow-md hover:bg-[#741B22] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                   >
-                    {buying ? 'Processing...' : 'Proceed to Payment'}
+                    {buying ? 'Opening Secure Payment...' : 'Proceed to Secure Payment'}
                   </button>
                 </div>
               </>
