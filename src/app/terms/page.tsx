@@ -55,7 +55,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="5. Order and payment approval">
-            <p>A purchase is confirmed only after the customer completes and acknowledges payment, NutriSun verifies it, and an administrator approves the purchase and confirms the applicable start date or dates.</p>
+            <p>A purchase is confirmed only after the customer completes payment and the payment gateway verifies it. Meal delivery is scheduled using the start date selected by the customer for each included meal type.</p>
             <p>NutriSun may reject a request because of payment discrepancies, delivery infeasibility, capacity limitations, suspected misuse or another reasonable operational concern.</p>
           </Section>
 
