@@ -39,7 +39,7 @@ export default function AdminDashboard() {
   // Admin workspace tabs. Menu management remains available in the Monthly Menu section.
   const [activeTab, setActiveTab] = useState<
     'pending' | 'subscriptions' | 'requests' | 'customers' | 'staff' | 'plans' | 'holidays' | 'feedback' | 'analytics'
-  >('pending');
+  >('subscriptions');
   const [showAdminChangePassword, setShowAdminChangePassword] = useState(false);
 
   // Badge counts
@@ -504,7 +504,7 @@ export default function AdminDashboard() {
             NutriSun Operations Management
           </h1>
           <p className="text-xs text-slate-600 mt-1">
-            Manual UPI payments, meal cancellations, subscriptions, and staff control.
+            Subscriptions, meal cancellations, customer records, and staff control.
           </p>
         </div>
 
@@ -636,7 +636,6 @@ export default function AdminDashboard() {
       {/* Navigation Tabs */}
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-[#B0BE8C]/30 -mx-3 px-3 sm:mx-0 sm:px-0">
         {[
-          { id: 'pending', label: `Payment Approvals (${pendingPayments.length})` },
           { id: 'subscriptions', label: `Subscriptions (${subscriptions.length})` },
           { id: 'requests', label: `Meal Cancellations (${requests.length})` },
           { id: 'customers', label: `Customers (${customers.length})` },
@@ -758,7 +757,7 @@ export default function AdminDashboard() {
                   )}
                 </div>
 
-                {s.payment_status === 'PENDING' && (
+                {false && (
                   <button
                     onClick={() => {
                       setConfirmSub(s);
@@ -835,7 +834,7 @@ export default function AdminDashboard() {
                      )}
                     </td>
                     <td className="p-3">
-                      {s.payment_status === 'PENDING' && (
+                      {false && (
                         <button
                           onClick={() => {
                             setConfirmSub(s);
@@ -1555,7 +1554,7 @@ export default function AdminDashboard() {
             <div className="flex items-start justify-between gap-2 border-b border-[#B0BE8C]/25 pb-3">
               <div className="min-w-0">
                 <span className="text-[10px] font-medium text-slate-400">Verification Review</span>
-                <h3 className="text-lg font-semibold text-[#22222B]">Review Manual UPI Payment</h3>
+                <h3 className="text-lg font-semibold text-[#22222B]">Legacy Payment Record</h3>
                 <p className="text-xs text-slate-600">
                   Sub #{confirmSub.id} • Customer: <strong>{confirmSub.user?.name}</strong> ({confirmSub.user?.phone})
                 </p>
