@@ -663,6 +663,21 @@ export const customerApi = {
       created_at?: string;
       expires_at?: string;
     }>('/customer/buy-plan', { plan_id, selected_shifts, quantity }),
+  initPayPurPayment: (subscriptionId: number, start_dates: Record<string, string>) =>
+    api.post<{
+      message: string;
+      subscription_id: number;
+      order_id: string;
+      txn_id: string;
+      pay_url: string;
+      amount: number;
+    }>(`/customer/subscriptions/${subscriptionId}/paypur/init`, { start_dates }),
+  getPayPurPaymentStatus: (subscriptionId: number) =>
+    api.get<{ subscription_id: number; status: string; paid: boolean }>(
+      `/customer/subscriptions/${subscriptionId}/paypur/status`
+    ),
+  cancelPayPurPayment: (subscriptionId: number) =>
+    api.post<{ message: string }>(`/customer/subscriptions/${subscriptionId}/paypur/cancel`),
   reportPaymentCompleted: (subscriptionId: number) =>
     api.post<{
       message: string;
