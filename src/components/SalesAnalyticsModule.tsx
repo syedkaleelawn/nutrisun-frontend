@@ -436,7 +436,7 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
               Monthly Sales & Customer Intelligence
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
-              Tracks confirmed manual UPI payments and meal delivery analytics.
+              Tracks verified payments and meal delivery analytics.
             </p>
           </div>
 
