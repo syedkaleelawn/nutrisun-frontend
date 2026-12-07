@@ -550,22 +550,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Badges / Counters Overview */}
-      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-        <button
-          onClick={() => setActiveTab('pending')}
-          className={`p-3.5 sm:p-4 rounded-3xl border text-left transition-all min-h-[44px] flex flex-col justify-between ${
-            counts.payment_pending > 0
-              ? 'bg-[#F7DE9D]/30 border-[#F7DE9D] ring-2 ring-[#F7DE9D]/40'
-              : 'bg-white border-[#B0BE8C]/35'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-1">
-            <span className="text-[10px] font-semibold leading-tight text-[#22222B] px-2 py-0.5 rounded-full bg-[#F7DE9D]">Payment Approvals</span>
-            <CreditCard className="w-4 h-4 text-[#741B22] shrink-0" />
-          </div>
-          <div className="text-xl sm:text-2xl font-semibold text-[#22222B] mt-1">{counts.payment_pending}</div>
-          <p className="text-[10px] text-slate-400 mt-0.5 truncate">Purchases awaiting approval</p>
-        </button>
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
 
         <button
           onClick={() => setActiveTab('requests')}
