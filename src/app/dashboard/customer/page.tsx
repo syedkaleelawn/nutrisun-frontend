@@ -885,33 +885,17 @@ export default function CustomerDashboard() {
                       {/* Controls */}
                       <div className="mt-4 pt-3 border-t border-[#B0BE8C]/25 flex flex-wrap items-center justify-between gap-2">
                         {isPending ? (
-                          (() => {
-                            const paymentReported = Boolean(sub.payment_record?.uploaded_at || confirmedPaymentSubIds.includes(sub.id));
-                            return (
-                              <div className="w-full space-y-2">
-                                {paymentReported ? (
-                                  <div className="text-[11px] text-emerald-900 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 font-medium flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                    <span>Payment recorded. The admin will review and approve your request within a few hours.</span>
-                                  </div>
-                                ) : (
-                                  <div className="text-[11px] text-[#22222B] bg-[#F7DE9D]/40 p-2.5 rounded-xl border border-[#F7DE9D] font-medium flex items-center gap-1.5">
-                                    <Clock className="w-4 h-4 text-[#741B22] shrink-0" />
-                                    <span>Payment pending — complete it within 24 hours, then confirm below.</span>
-                                  </div>
-                                )}
-                                <button
-                                  onClick={() => {
-                                    setActivePaymentModalSub(sub);
-                                  }}
-                                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-xs"
-                                >
-                                  <CreditCard className="w-4 h-4 shrink-0" />
-                                  <span>{paymentReported ? 'View Payment Details' : 'Pay Now'}</span>
-                                </button>
+                          <div className="w-full rounded-xl border border-[#F7DE9D] bg-[#F7DE9D]/35 p-3 text-[11px] text-[#22222B]">
+                            <div className="flex items-start gap-2">
+                              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#741B22]" />
+                              <div>
+                                <p className="font-medium">PayPur payment not completed</p>
+                                <p className="mt-0.5 text-slate-600">
+                                  Select the plan again to restart secure payment through PayPur. Manual payment and manual confirmation are not available.
+                                </p>
                               </div>
-                            );
-                          })()
+                            </div>
+                          </div>
                         ) : isActive && mealSummary.scheduled > 0 ? (
                           <button
                             onClick={() => setActiveTab('schedule')}
@@ -1467,7 +1451,7 @@ export default function CustomerDashboard() {
                       <div className="w-10 h-10 rounded-full bg-[#B0BE8C]/30 text-[#22222B] border border-[#B0BE8C] flex items-center justify-center mx-auto">
                         <CreditCard className="w-5 h-5 text-[#741B22]" />
                       </div>
-                      <h3 className="text-lg font-semibold text-[#22222B]">Manual UPI Payment</h3>
+                      <h3 className="text-lg font-semibold text-[#22222B]">Secure PayPur Payment</h3>
                       <p className="text-xs text-slate-500">
                         Order #{subId} • Plan: <strong className="text-[#22222B]">{purchaseSuccessData.plan_name}</strong> × {purchaseSuccessData.quantity}
                       </p>
@@ -1583,7 +1567,7 @@ export default function CustomerDashboard() {
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <span className="text-[10px] font-medium text-slate-400">Order #{activePaymentModalSub.id}</span>
-                <h3 className="text-lg font-semibold text-[#22222B]">Manual UPI Payment</h3>
+                <h3 className="text-lg font-semibold text-[#22222B]">Secure PayPur Payment</h3>
                 <p className="text-xs text-slate-500">
                   Plan: <strong className="text-[#22222B]">{activePaymentModalSub.plan_snapshot_name || activePaymentModalSub.plan?.name}</strong> × {activePaymentModalSub.quantity || 1}
                 </p>
