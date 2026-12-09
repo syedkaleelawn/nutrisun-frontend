@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -84,7 +86,7 @@ export default function ChefDashboard() {
               <span className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-slate-500">
                 <Calendar className="h-3.5 w-3.5 text-[#741B22]" /> Preparation Date
               </span>
-              <input type="date" value={date} onChange={(event) => setDate(event.target.value)}
+              <DateInput  value={date} onChange={(event) => setDate(event.target.value)}
                 className="min-h-[44px] w-full rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-base font-medium text-[#22222B] outline-none focus:border-[#741B22] focus:ring-2 focus:ring-[#741B22]/15 sm:w-auto sm:text-xs" />
             </label>
             <Link href="/dashboard/menu" className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#B0BE8C]/40 bg-[#B0BE8C]/20 px-3 text-xs font-semibold text-[#22222B] hover:bg-[#B0BE8C]/35">
