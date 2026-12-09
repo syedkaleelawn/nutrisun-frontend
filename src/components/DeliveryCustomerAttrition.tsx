@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY } from '@/lib/date';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { CustomerAttritionItem, deliveryApi } from '@/lib/api';
 import { Loader2, RefreshCw, UserMinus } from 'lucide-react';
@@ -135,7 +137,7 @@ export default function DeliveryCustomerAttrition() {
                   <td className="px-4 py-3 text-[#22222B]">{customer.customer_name}</td>
                   <td className="px-4 py-3 text-slate-600">{customer.customer_phone}</td>
                   <td className="max-w-sm px-4 py-3 text-slate-600">{customer.customer_address || 'Not recorded'}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-slate-700">{customer.last_meal_date}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-700">{formatDateDDMMYYYY(customer.last_meal_date)}</td>
                 </tr>
               ))}
             </tbody>
