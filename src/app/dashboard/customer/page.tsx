@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
+
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '@/context/AuthContext';
@@ -510,15 +512,7 @@ export default function CustomerDashboard() {
     return lastDates;
   }, [meals]);
 
-  const formatMealDate = (date?: string) => {
-    if (!date) return 'Not scheduled';
-    return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    });
-  };
+  const formatMealDate = (date?: string) => formatDateDDMMYYYY(date, 'Not scheduled');
 
   const customerMealTotals = useMemo(() => {
     let delivered = 0;
@@ -554,12 +548,7 @@ export default function CustomerDashboard() {
       const dateValue = new Date(Date.UTC(scheduleYear, scheduleMonth - 1, dayNumber));
       return {
         date,
-        dateLabel: dateValue.toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          timeZone: 'UTC',
-        }),
+        dateLabel: formatDateDDMMYYYY(date),
         dayLabel: dateValue.toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' }),
         delivered: createCounts(),
         scheduled: createCounts(),
@@ -862,7 +851,7 @@ export default function CustomerDashboard() {
                         </div>
 
                         <div className="text-[11px] text-slate-500 space-y-0.5">
-                          <div>Start Date: <strong className="text-[#22222B]">{sub.start_date || 'Pending Admin Setting'}</strong></div>
+                          <div>Start Date: <strong className="text-[#22222B]">{formatDateDDMMYYYY(sub.start_date, 'Pending Admin Setting')}</strong></div>
                           <div className="pt-1">
                             <div className="font-medium text-[#22222B]">Last meal dates</div>
                             {(['breakfast', 'lunch', 'dinner'] as const).map((slot) =>
@@ -1206,7 +1195,7 @@ export default function CustomerDashboard() {
                         {r.request_type}
                       </span>
                       <span className="text-xs font-medium text-slate-600">
-                        Effective: {r.effective_date} {r.meal_slot && `(${r.meal_slot})`}
+                        Effective: {formatDateDDMMYYYY(r.effective_date)} {r.meal_slot && `(${r.meal_slot})`}
                       </span>
                       {r.is_on_time ? (
                         <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-medium">
@@ -1219,7 +1208,7 @@ export default function CustomerDashboard() {
                       )}
                     </div>
                     <div className="text-[11px] text-slate-500">
-                      Submitted at: {new Date(r.submission_time).toLocaleString()}
+                      Submitted at: {formatDateTimeDDMMYYYY(r.submission_time)}
                     </div>
                     {r.admin_notes && (
                       <div className="text-xs text-slate-600 mt-1 italic break-words">
@@ -1800,11 +1789,7 @@ export default function CustomerDashboard() {
                   >
                     {cancellableDates.map((date) => (
                       <option key={date} value={date}>
-                        {new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', {
-                          day: '2-digit',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
+                        {formatDateDDMMYYYY(date)}
                       </option>
                     ))}
                   </select>
