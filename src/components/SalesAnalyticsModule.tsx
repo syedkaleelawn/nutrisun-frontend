@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY } from '@/lib/date';
+
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   adminApi,
@@ -301,13 +303,8 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
         const parsedTimestamp = Date.parse(payment.confirmed_at);
         const timestamp = Number.isFinite(parsedTimestamp) ? parsedTimestamp : Date.parse(`${day.date}T00:00:00+05:30`);
         const date = Number.isFinite(timestamp)
-          ? new Intl.DateTimeFormat('en-IN', {
-              day: '2-digit',
-              month: 'short',
-              year: 'numeric',
-              timeZone: 'Asia/Kolkata',
-            }).format(new Date(timestamp))
-          : day.date;
+          ? formatDateDDMMYYYY(payment.confirmed_at)
+          : formatDateDDMMYYYY(day.date);
 
         rows.push({
           id: payment.id,
@@ -674,7 +671,7 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
               </thead>
               <tbody className="divide-y divide-[#B0BE8C]/25">
                 {monthlyMealAverages.map((month, index) => {
-                  const formatDate = (date: string) => date.split('-').reverse().join('-');
+                  
                   const monthLabel = new Date(`${month.year_month}-01T00:00:00Z`).toLocaleDateString('en-GB', {
                     month: 'short', year: '2-digit', timeZone: 'UTC',
                   }).replace(' ', '-');
@@ -685,8 +682,8 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
                         {monthLabel}
                         {isCurrentMonth && <span className="ml-1.5 text-[9px] text-[#741B22]">MTD</span>}
                       </td>
-                      <td className="py-2 px-3 whitespace-nowrap text-slate-600">{formatDate(month.start_date)}</td>
-                      <td className="py-2 px-3 whitespace-nowrap text-slate-600">{formatDate(month.end_date)}</td>
+                      <td className="py-2 px-3 whitespace-nowrap text-slate-600">{formatDateDDMMYYYY(month.start_date)}</td>
+                      <td className="py-2 px-3 whitespace-nowrap text-slate-600">{formatDateDDMMYYYY(month.end_date)}</td>
                       <td className="py-2 px-3 font-semibold text-[#22222B]">{month.average_total.toFixed(1)}</td>
                       <td className="py-2 px-3 text-amber-800 font-medium">{month.average_breakfast.toFixed(1)}</td>
                       <td className="py-2 px-3 text-emerald-800 font-medium">{month.average_lunch.toFixed(1)}</td>
@@ -843,7 +840,7 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
                         className={isCurrentDay ? 'bg-[#F7DE9D]/25 font-medium' : 'hover:bg-slate-50'}
                       >
                         <td className="whitespace-nowrap px-3 py-2 text-left font-medium text-[#22222B]">
-                          {day.date.split('-').reverse().join('-')}
+                          {formatDateDDMMYYYY(day.date)}
                           {isCurrentDay && <span className="ml-1.5 text-[9px] text-[#741B22]">Today</span>}
                         </td>
                         <td className="px-3 py-2 text-left text-slate-600">{day.day}</td>
@@ -968,7 +965,7 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
               <tbody className="divide-y divide-slate-100">
                 {confirmedSalesBreakdown.map((sale) => (
                   <tr key={sale.id} className="hover:bg-slate-50 transition-colors font-medium">
-                    <td className="py-3 px-4 font-medium text-[#22222B] whitespace-nowrap">{sale.date}</td>
+                    <td className="py-3 px-4 font-medium text-[#22222B] whitespace-nowrap">{formatDateDDMMYYYY(sale.date)}</td>
                     <td className="py-3 px-4 font-medium text-slate-700">{sale.customer}</td>
                     <td className="py-3 px-4 text-right font-semibold text-[#741B22] whitespace-nowrap">
                       ₹{sale.sales.toFixed(2)}
@@ -1027,7 +1024,7 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
                     <td className="px-4 py-3 text-[#22222B]">{customer.customer_name}</td>
                     <td className="px-4 py-3 text-slate-600">{customer.customer_phone}</td>
                     <td className="max-w-sm px-4 py-3 text-slate-600">{customer.customer_address || 'Not recorded'}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-slate-700">{customer.last_meal_date}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-700">{formatDateDDMMYYYY(customer.last_meal_date)}</td>
                   </tr>
                 ))}
               </tbody>
