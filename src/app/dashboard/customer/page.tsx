@@ -82,6 +82,16 @@ export default function CustomerDashboard() {
   const [planFilter, setPlanFilter] = useState<'all' | 'weekly' | 'monthly'>('all');
   const [chosenMealOption, setChosenMealOption] = useState<string>('');
   const currentISTDate = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const purchaseMinStartDate = useMemo(() => {
+    const date = new Date(`${currentISTDate}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + 1);
+    return date.toISOString().slice(0, 10);
+  }, [currentISTDate]);
+  const purchaseMaxStartDate = useMemo(() => {
+    const date = new Date(`${currentISTDate}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + 7);
+    return date.toISOString().slice(0, 10);
+  }, [currentISTDate]);
   const [scheduleYear, setScheduleYear] = useState<number>(() => Number(currentISTDate.slice(0, 4)));
   const [scheduleMonth, setScheduleMonth] = useState<number>(() => Number(currentISTDate.slice(5, 7)));
 
@@ -263,6 +273,14 @@ export default function CustomerDashboard() {
     const missingDate = mealTypes.find((shift) => !mealStartDates[shift]);
     if (missingDate) {
       alert(`Please choose the ${missingDate} start date before proceeding to payment.`);
+      return;
+    }
+    const invalidDate = mealTypes.find((shift) => {
+      const selectedDate = mealStartDates[shift];
+      return selectedDate < purchaseMinStartDate || selectedDate > purchaseMaxStartDate;
+    });
+    if (invalidDate) {
+      alert(`The ${invalidDate} start date must be between tomorrow and 7 days from today.`);
       return;
     }
 
@@ -1397,7 +1415,7 @@ export default function CustomerDashboard() {
                   <div className="space-y-2 rounded-2xl border border-[#B0BE8C]/40 bg-[#F3F5F4] p-3.5">
                     <div>
                       <p className="text-xs font-semibold text-[#22222B]">Choose delivery start dates</p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">Select a start date separately for each meal type.</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">Select a start date separately for each meal type, from tomorrow through 7 days from today.</p>
                     </div>
                     <div className={`grid gap-2 ${purchaseMealTypes.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
                       {purchaseMealTypes.map((mealType) => (
@@ -1405,7 +1423,8 @@ export default function CustomerDashboard() {
                           <span className="block text-[11px] font-medium capitalize text-[#22222B]">{mealType}</span>
                           <input
                             type="date"
-                            min={currentISTDate}
+                            min={purchaseMinStartDate}
+                            max={purchaseMaxStartDate}
                             required
                             value={mealStartDates[mealType] || ''}
                             onChange={(event) =>
