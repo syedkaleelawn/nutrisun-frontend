@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -699,7 +701,7 @@ export default function AdminDashboard() {
                           <span className="font-medium text-xs text-[#22222B]">Sub #{sub.id}</span>
                           <span className="text-xs text-slate-600">• Customer: <strong>{sub.user?.name}</strong> ({sub.user?.phone})</span>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            Payment reported {sub.payment_record?.uploaded_at ? new Date(sub.payment_record.uploaded_at).toLocaleString('en-IN') : ''}
+                            Payment reported {sub.payment_record?.uploaded_at ? formatDateTimeDDMMYYYY(sub.payment_record.uploaded_at) : ''}
                           </span>
                         </div>
                         <p className="text-xs text-slate-600 mt-0.5 break-words">
@@ -765,10 +767,10 @@ export default function AdminDashboard() {
                   <div className="font-medium text-[#22222B]">{s.user?.name} <span className="font-normal text-slate-400">({s.user?.phone})</span></div>
                   <div>Plan: <strong>{s.plan_snapshot_name || s.plan?.name}</strong> × <strong>{s.quantity || 1}</strong> (<span className="text-[#741B22] font-medium">{formatShiftName(s.selected_shifts || s.plan_snapshot_shifts)}</span>)</div>
                   <div>Meals: <strong className="text-emerald-700">{s.remaining_credits}</strong> remaining of {s.total_credits}</div>
-                  <div className="text-[11px] text-slate-500">Dates: {s.start_date || 'Pending'} → {s.end_date || 'Pending'}</div>
+                  <div className="text-[11px] text-slate-500">Dates: {formatDateDDMMYYYY(s.start_date, 'Pending')} → {formatDateDDMMYYYY(s.end_date, 'Pending')}</div>
                   {s.payment_record?.uploaded_at && (
                     <div className="text-[10px] text-emerald-700 font-medium">
-                      Payment reported {new Date(s.payment_record.uploaded_at).toLocaleString('en-IN')}
+                      Payment reported {formatDateTimeDDMMYYYY(s.payment_record.uploaded_at)}
                     </div>
                   )}
                 </div>
@@ -828,11 +830,11 @@ export default function AdminDashboard() {
                     </td>
                     <td className="p-3">
                       {s.payment_record?.uploaded_at
-                        ? <span className="text-[11px] text-slate-600">{new Date(s.payment_record.uploaded_at).toLocaleString('en-IN')}</span>
+                        ? <span className="text-[11px] text-slate-600">{formatDateTimeDDMMYYYY(s.payment_record.uploaded_at)}</span>
                         : <span className="text-slate-400 text-[10px] italic">Not reported</span>}
                     </td>
                     <td className="p-3 text-slate-500 whitespace-nowrap">
-                      {s.start_date || 'Pending'} → {s.end_date || 'Pending'}
+                      {formatDateDDMMYYYY(s.start_date, 'Pending')} → {formatDateDDMMYYYY(s.end_date, 'Pending')}
                     </td>
                     <td className="p-3">
                       {s.payment_status === 'PENDING' ? (
@@ -1031,7 +1033,7 @@ export default function AdminDashboard() {
                           Plan: <strong>{r.subscription?.plan_snapshot_name || 'Active Plan'}</strong> (Sub #{r.subscription_id})
                         </div>
                         <div>
-                          Affected: <strong>{r.effective_date}</strong> {r.meal_slot && <span className="capitalize">({r.meal_slot})</span>}
+                          Affected: <strong>{formatDateDDMMYYYY(r.effective_date)}</strong> {r.meal_slot && <span className="capitalize">({r.meal_slot})</span>}
                         </div>
                         <div>
                           Timing:{' '}
@@ -1042,7 +1044,7 @@ export default function AdminDashboard() {
                           )}
                         </div>
                         <div className="text-[10px] text-slate-400">
-                          Submitted: {new Date(r.submission_time).toLocaleString()}
+                          Submitted: {formatDateTimeDDMMYYYY(r.submission_time)}
                         </div>
                         {r.admin_notes && (
                           <div className="text-slate-500 italic text-[11px]">System Note: {r.admin_notes}</div>
@@ -1086,10 +1088,10 @@ export default function AdminDashboard() {
                             </span>
                           </td>
                           <td className="p-3 font-medium whitespace-nowrap">
-                            <div>{r.effective_date} {r.meal_slot && <span className="capitalize font-medium">({r.meal_slot})</span>}</div>
+                            <div>{formatDateDDMMYYYY(r.effective_date)} {r.meal_slot && <span className="capitalize font-medium">({r.meal_slot})</span>}</div>
                           </td>
                           <td className="p-3 text-slate-500 whitespace-nowrap">
-                            {new Date(r.submission_time).toLocaleString()}
+                            {formatDateTimeDDMMYYYY(r.submission_time)}
                           </td>
                           <td className="p-3">
                             {r.is_on_time ? (
@@ -1535,14 +1537,14 @@ export default function AdminDashboard() {
                     {holidays.map((holiday) => (
                       <tr key={holiday.id} className="hover:bg-[#B0BE8C]/10">
                         <td className="px-4 py-3 font-medium text-[#22222B]">
-                          {new Date(`${holiday.date}T00:00:00`).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                          {formatDateDDMMYYYY(holiday.date)}
                         </td>
                         <td className="px-4 py-3 text-[#741B22]">
                           {holiday.meal_slot.charAt(0).toUpperCase() + holiday.meal_slot.slice(1)}
                         </td>
                         <td className="px-4 py-3 text-slate-700">{holiday.affected_meals}</td>
                         <td className="px-4 py-3 text-slate-500">
-                          {new Date(holiday.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}
+                          {formatDateTimeDDMMYYYY(holiday.created_at)}
                         </td>
                       </tr>
                     ))}
@@ -1618,7 +1620,7 @@ export default function AdminDashboard() {
               </h4>
               {confirmSub.payment_record?.uploaded_at ? (
                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-950">
-                  Customer marked the payment complete at <strong>{new Date(confirmSub.payment_record.uploaded_at).toLocaleString('en-IN')}</strong>.
+                  Customer marked the payment complete at <strong>{formatDateTimeDDMMYYYY(confirmSub.payment_record.uploaded_at)}</strong>.
                 </div>
               ) : (
                 <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 flex items-center gap-2">
