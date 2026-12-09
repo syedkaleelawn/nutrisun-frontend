@@ -39,7 +39,7 @@ export default function AdminDashboard() {
   // Admin workspace tabs. Menu management remains available in the Monthly Menu section.
   const [activeTab, setActiveTab] = useState<
     'pending' | 'subscriptions' | 'requests' | 'customers' | 'staff' | 'plans' | 'holidays' | 'feedback' | 'analytics'
-  >('subscriptions');
+  >('pending');
   const [showAdminChangePassword, setShowAdminChangePassword] = useState(false);
 
   // Badge counts
@@ -504,7 +504,7 @@ export default function AdminDashboard() {
             NutriSun Operations Management
           </h1>
           <p className="text-xs text-slate-600 mt-1">
-            Subscriptions, meal cancellations, customer records, and staff control.
+            Manual UPI payments, meal cancellations, subscriptions, and staff control.
           </p>
         </div>
 
@@ -550,7 +550,22 @@ export default function AdminDashboard() {
       )}
 
       {/* Badges / Counters Overview */}
-      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <button
+          onClick={() => setActiveTab('pending')}
+          className={`p-3.5 sm:p-4 rounded-3xl border text-left transition-all min-h-[44px] flex flex-col justify-between ${
+            counts.payment_pending > 0
+              ? 'bg-[#F7DE9D]/30 border-[#F7DE9D] ring-2 ring-[#F7DE9D]/40'
+              : 'bg-white border-[#B0BE8C]/35'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] font-semibold leading-tight text-[#22222B] px-2 py-0.5 rounded-full bg-[#F7DE9D]">Payment Approvals</span>
+            <CreditCard className="w-4 h-4 text-[#741B22] shrink-0" />
+          </div>
+          <div className="text-xl sm:text-2xl font-semibold text-[#22222B] mt-1">{counts.payment_pending}</div>
+          <p className="text-[10px] text-slate-400 mt-0.5 truncate">Purchases awaiting approval</p>
+        </button>
 
         <button
           onClick={() => setActiveTab('requests')}
@@ -621,6 +636,7 @@ export default function AdminDashboard() {
       {/* Navigation Tabs */}
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-[#B0BE8C]/30 -mx-3 px-3 sm:mx-0 sm:px-0">
         {[
+          { id: 'pending', label: `Payment Approvals (${pendingPayments.length})` },
           { id: 'subscriptions', label: `Subscriptions (${subscriptions.length})` },
           { id: 'requests', label: `Meal Cancellations (${requests.length})` },
           { id: 'customers', label: `Customers (${customers.length})` },
@@ -742,7 +758,7 @@ export default function AdminDashboard() {
                   )}
                 </div>
 
-                {false && (
+                {s.payment_status === 'PENDING' && (
                   <button
                     onClick={() => {
                       setConfirmSub(s);
@@ -819,7 +835,7 @@ export default function AdminDashboard() {
                      )}
                     </td>
                     <td className="p-3">
-                      {false && (
+                      {s.payment_status === 'PENDING' && (
                         <button
                           onClick={() => {
                             setConfirmSub(s);
@@ -1539,7 +1555,7 @@ export default function AdminDashboard() {
             <div className="flex items-start justify-between gap-2 border-b border-[#B0BE8C]/25 pb-3">
               <div className="min-w-0">
                 <span className="text-[10px] font-medium text-slate-400">Verification Review</span>
-                <h3 className="text-lg font-semibold text-[#22222B]">Legacy Payment Record</h3>
+                <h3 className="text-lg font-semibold text-[#22222B]">Review Manual UPI Payment</h3>
                 <p className="text-xs text-slate-600">
                   Sub #{confirmSub.id} • Customer: <strong>{confirmSub.user?.name}</strong> ({confirmSub.user?.phone})
                 </p>
