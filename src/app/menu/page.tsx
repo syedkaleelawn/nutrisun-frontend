@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY } from '@/lib/date';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
@@ -134,19 +136,11 @@ export default function PublicMenuPage() {
     );
   }, [menuItems]);
 
-  const formatDisplayDate = (dateStr: string) => {
-    try {
-      const date = new Date(`${dateStr}T00:00:00`);
-
-      return date.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      });
-    } catch {
-      return dateStr;
-    }
-  };
+  const formatDisplayDate = (dateStr: string) =>
+    new Date(`${dateStr}T00:00:00Z`).toLocaleDateString('en-IN', {
+      weekday: 'long',
+      timeZone: 'UTC',
+    });
 
   const renderDietaryBadge = (dietType?: string) => {
     if (!dietType) return null;
@@ -313,7 +307,7 @@ export default function PublicMenuPage() {
 
               return (
                 <div
-                  key={day.date}
+                  key={formatDateDDMMYYYY(day.date)}
                   className={`rounded-3xl p-4 sm:p-5 border transition-all shadow-xs flex flex-col justify-between ${
                     isToday
                       ? 'bg-amber-50/70 border-amber-300 ring-2 ring-amber-400/40'
@@ -325,7 +319,7 @@ export default function PublicMenuPage() {
                     <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#B0BE8C]/30">
                       <div className="min-w-0">
                         <span className="text-[11px] font-medium text-slate-400 block">
-                          {day.date}
+                          {formatDateDDMMYYYY(day.date)}
                         </span>
 
                         <h4 className="text-sm font-semibold text-[#22222B] truncate">
