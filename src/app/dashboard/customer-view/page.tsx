@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY } from '@/lib/date';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, ChevronDown, RefreshCw } from 'lucide-react';
@@ -144,9 +146,7 @@ export default function AdminCustomerViewPage() {
       const dateValue = new Date(Date.UTC(scheduleYear, scheduleMonth - 1, dayNumber));
       return {
         date,
-        dateLabel: dateValue.toLocaleDateString('en-IN', {
-          day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
-        }),
+        dateLabel: formatDateDDMMYYYY(date),
         dayLabel: dateValue.toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' }),
         delivered: createCounts(),
         scheduled: createCounts(),
