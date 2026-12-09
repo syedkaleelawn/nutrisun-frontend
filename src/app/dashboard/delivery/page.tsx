@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -198,8 +200,8 @@ export default function DeliveryDashboard() {
             <Calendar className="w-5 h-5 text-[#B0BE8C] shrink-0" />
             <div className="w-full sm:w-auto">
               <label className="block text-[10px] font-semibold tracking-wider text-slate-400 mb-0.5">Delivery Date</label>
-              <input
-                type="date"
+              <DateInput
+                
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
                 className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl border border-[#B0BE8C]/40 text-base sm:text-xs font-medium text-[#22222B] focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20"
