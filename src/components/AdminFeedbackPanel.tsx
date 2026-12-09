@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
 
 import React, { useCallback, useEffect, useState } from 'react';
@@ -39,7 +41,7 @@ export default function AdminFeedbackPanel() {
             <MessageSquareHeart className="w-5 h-5 text-[#741B22]" />
             <div><h2 className="text-base font-semibold text-[#22222B]">Customer Feedback</h2><p className="text-xs text-slate-500">{feedback.length} response{feedback.length === 1 ? '' : 's'}</p></div>
           </div>
-          <label className="text-xs text-slate-600 space-y-1"><span className="block">Day</span><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="min-h-[42px] rounded-xl border border-[#B0BE8C]/50 bg-white px-3" /></label>
+          <label className="text-xs text-slate-600 space-y-1"><span className="block">Day</span><DateInput  value={date} onChange={(e) => setDate(e.target.value)} className="min-h-[42px] rounded-xl border border-[#B0BE8C]/50 bg-white px-3" /></label>
           <label className="text-xs text-slate-600 space-y-1"><span className="block">Meal type</span><select value={mealSlot} onChange={(e) => setMealSlot(e.target.value as MealSlot | '')} className="min-h-[42px] rounded-xl border border-[#B0BE8C]/50 bg-white px-3"><option value="">All</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></label>
           <label className="text-xs text-slate-600 space-y-1"><span className="block">Vote</span><select value={vote} onChange={(e) => setVote(e.target.value as FeedbackVote | '')} className="min-h-[42px] rounded-xl border border-[#B0BE8C]/50 bg-white px-3"><option value="">All</option><option value="LIKE">Like</option><option value="DISLIKE">Dislike</option></select></label>
           <button onClick={load} className="min-h-[42px] rounded-xl border border-[#B0BE8C]/50 px-3 flex items-center justify-center gap-2 text-xs hover:bg-[#B0BE8C]/15"><RefreshCw className="w-4 h-4" /> Refresh</button>
