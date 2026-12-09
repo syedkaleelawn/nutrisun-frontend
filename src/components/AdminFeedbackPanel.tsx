@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
+
 import React, { useCallback, useEffect, useState } from 'react';
 import { adminApi, FeedbackVote, MealSlot, MenuFeedback } from '@/lib/api';
 import { Loader2, MessageSquareHeart, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react';
@@ -52,9 +54,9 @@ export default function AdminFeedbackPanel() {
             <thead className="bg-[#B0BE8C]/20 text-[#22222B]"><tr><th className="text-left px-4 py-3">Submitted</th><th className="text-left px-4 py-3">Customer</th><th className="text-left px-4 py-3">Meal</th><th className="text-left px-4 py-3">Menu</th><th className="text-left px-4 py-3">Vote</th><th className="text-left px-4 py-3">Comment</th></tr></thead>
             <tbody className="divide-y divide-[#B0BE8C]/20">
               {feedback.map((item) => <tr key={item.id} className="align-top hover:bg-[#B0BE8C]/5">
-                <td className="px-4 py-3 whitespace-nowrap text-slate-500">{new Date(item.updated_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-slate-500">{formatDateTimeDDMMYYYY(item.updated_at)}</td>
                 <td className="px-4 py-3"><p className="text-[#22222B]">{item.user?.name || `Customer #${item.user_id}`}</p><p className="text-slate-400">{item.user?.phone || ''}</p></td>
-                <td className="px-4 py-3 whitespace-nowrap"><p className="text-[#22222B]">{new Date(`${item.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</p><p className="capitalize text-slate-500">{item.meal_slot}</p></td>
+                <td className="px-4 py-3 whitespace-nowrap"><p className="text-[#22222B]">{formatDateDDMMYYYY(item.date)}</p><p className="capitalize text-slate-500">{item.meal_slot}</p></td>
                 <td className="px-4 py-3 max-w-[300px] text-slate-700">{item.menu_snapshot}</td>
                 <td className="px-4 py-3">{item.vote === 'LIKE' ? <span className="inline-flex items-center gap-1 rounded-full bg-[#B0BE8C]/30 px-2 py-1 text-[#22222B]"><ThumbsUp className="w-3.5 h-3.5" /> Like</span> : <span className="inline-flex items-center gap-1 rounded-full bg-[#B92F25]/10 px-2 py-1 text-[#741B22]"><ThumbsDown className="w-3.5 h-3.5" /> Dislike</span>}</td>
                 <td className="px-4 py-3 max-w-[320px] text-slate-600">{item.comment || <span className="text-slate-400">No comment</span>}</td>
