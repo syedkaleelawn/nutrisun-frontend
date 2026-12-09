@@ -79,6 +79,21 @@ export default function AdminDashboard() {
     return { breakfast: date, lunch: date, dinner: date };
   };
 
+  const getSubscriptionStartDates = (subscription: UserSubscription): Record<MealSlot, string> => {
+    const defaults = createDefaultStartDates();
+    if (!subscription.meal_start_dates) return defaults;
+    try {
+      const stored = JSON.parse(subscription.meal_start_dates) as Partial<Record<MealSlot, string>>;
+      return {
+        breakfast: stored.breakfast || defaults.breakfast,
+        lunch: stored.lunch || defaults.lunch,
+        dinner: stored.dinner || defaults.dinner,
+      };
+    } catch {
+      return defaults;
+    }
+  };
+
   // Data states
   const [subscriptions, setSubscriptions] = useState<UserSubscription[]>([]);
   const [requests, setRequests] = useState<ServiceRequest[]>([]);
@@ -696,7 +711,7 @@ export default function AdminDashboard() {
                       <button
                         onClick={() => {
                           setConfirmSub(sub);
-                          setSubStartDates(createDefaultStartDates());
+                          setSubStartDates(getSubscriptionStartDates(sub));
                           setRejectReason('');
                         }}
                         className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center shrink-0 gap-1.5"
@@ -762,7 +777,7 @@ export default function AdminDashboard() {
                   <button
                     onClick={() => {
                       setConfirmSub(s);
-                      setSubStartDates(createDefaultStartDates());
+                      setSubStartDates(getSubscriptionStartDates(s));
                       setRejectReason('');
                     }}
                     className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-[#B92F25] hover:bg-[#741B22] text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
@@ -839,7 +854,7 @@ export default function AdminDashboard() {
                         <button
                           onClick={() => {
                             setConfirmSub(s);
-                            setSubStartDates(createDefaultStartDates());
+                            setSubStartDates(getSubscriptionStartDates(s));
                             setRejectReason('');
                           }}
                           className="px-2.5 py-1 rounded-lg bg-[#B92F25] hover:bg-[#741B22] text-white text-[10px] font-medium transition-colors whitespace-nowrap"
