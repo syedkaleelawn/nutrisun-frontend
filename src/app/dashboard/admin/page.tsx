@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
 
 import React, { useState, useEffect } from 'react';
@@ -948,8 +950,8 @@ export default function AdminDashboard() {
 
               <div>
                 <label className="block text-[10px] font-medium text-slate-400 mb-1">Delivery Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   value={reqFilterDate}
                   onChange={(e) => setReqFilterDate(e.target.value)}
                   className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-[#B0BE8C]/40 text-xs font-medium text-[#22222B] focus:outline-none focus:ring-2 focus:ring-[#B92F25]/20 focus:border-[#B0BE8C]"
@@ -1480,8 +1482,8 @@ export default function AdminDashboard() {
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
               <label className="space-y-1.5">
                 <span className="block text-[11px] font-medium text-slate-600">Holiday date</span>
-                <input
-                  type="date"
+                <DateInput
+                  
                   min={new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })}
                   value={holidayDate}
                   onChange={(event) => setHolidayDate(event.target.value)}
@@ -1642,8 +1644,8 @@ export default function AdminDashboard() {
                 {getApprovalMealSlots(confirmSub).map((slot) => (
                   <label key={slot} className="space-y-1">
                     <span className="block capitalize text-[11px] font-medium text-slate-600">{slot}</span>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       required
                       value={subStartDates[slot]}
                       onChange={(event) => setSubStartDates((current) => ({
