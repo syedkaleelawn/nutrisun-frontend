@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import { formatDateDDMMYYYY } from '@/lib/date';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -494,8 +496,8 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-medium text-[#22222B]">From:</span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     value={customStartDate}
                     onChange={(e) => setCustomStartDate(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#B0BE8C]/50 bg-white text-xs font-medium text-[#22222B] min-h-[40px]"
@@ -503,8 +505,8 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-medium text-[#22222B]">To:</span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     value={customEndDate}
                     onChange={(e) => setCustomEndDate(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#B0BE8C]/50 bg-white text-xs font-medium text-[#22222B] min-h-[40px]"
