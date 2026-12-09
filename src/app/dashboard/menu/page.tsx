@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateDDMMYYYY } from '@/lib/date';
+
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -218,18 +220,11 @@ export default function MonthlyMenuPage() {
   const isChef = user?.role === 'chef';
   const isCustomer = user?.role === 'customer';
 
-  const formatDisplayDate = (dateStr: string) => {
-    try {
-      const d = new Date(dateStr + 'T00:00:00');
-      return d.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      });
-    } catch {
-      return dateStr;
-    }
-  };
+  const formatDisplayDate = (dateStr: string) =>
+    new Date(`${dateStr}T00:00:00Z`).toLocaleDateString('en-IN', {
+      weekday: 'long',
+      timeZone: 'UTC',
+    });
 
   const renderDietaryBadge = (dietType?: string) => {
     if (!dietType) return null;
@@ -594,7 +589,7 @@ export default function MonthlyMenuPage() {
                         {conflictDetails.extractedPreview.slice(0, 45).map((item, idx) => (
                           <tr key={idx} className="hover:bg-slate-50">
                             <td className="py-1.5 px-3 font-medium text-[#741B22]">
-                              {item.date}
+                              {formatDateDDMMYYYY(item.date)}
                             </td>
                             <td className="py-1.5 px-3 capitalize font-semibold text-slate-700">
                               {item.meal_slot}
@@ -707,7 +702,7 @@ export default function MonthlyMenuPage() {
 
               return (
                 <div
-                  key={day.date}
+                  key={formatDateDDMMYYYY(day.date)}
                   className={`rounded-3xl p-4 sm:p-5 border transition-all shadow-xs flex flex-col justify-between ${
                     isToday
                       ? 'bg-amber-50/70 border-amber-300 ring-2 ring-amber-400/40'
@@ -719,7 +714,7 @@ export default function MonthlyMenuPage() {
                     <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#B0BE8C]/30">
                       <div className="min-w-0">
                         <span className="text-[11px] font-medium text-slate-400 block">
-                          {day.date}
+                          {formatDateDDMMYYYY(day.date)}
                         </span>
                         <h4 className="text-sm font-semibold text-[#22222B] truncate">
                           {formatDisplayDate(day.date)}
