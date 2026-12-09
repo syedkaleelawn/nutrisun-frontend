@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -99,7 +101,7 @@ export default function CustomerFeedbackPage() {
         <div className="grid sm:grid-cols-2 gap-4">
           <label className="space-y-1.5 text-sm text-[#22222B]">
             <span className="flex items-center gap-2"><CalendarDays className="w-4 h-4 text-[#741B22]" /> Day</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)}
+            <DateInput  value={date} onChange={(e) => setDate(e.target.value)}
               className="w-full min-h-[46px] rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-[#B0BE8C]" />
           </label>
           <label className="space-y-1.5 text-sm text-[#22222B]">
