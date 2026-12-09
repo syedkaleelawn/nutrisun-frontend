@@ -1,5 +1,7 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
+
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '@/lib/date';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
@@ -1410,8 +1412,8 @@ export default function CustomerDashboard() {
                       {purchaseMealTypes.map((mealType) => (
                         <label key={mealType} className="space-y-1">
                           <span className="block text-[11px] font-medium capitalize text-[#22222B]">{mealType}</span>
-                          <input
-                            type="date"
+                          <DateInput
+                            
                             min={purchaseMinStartDate}
                             max={purchaseMaxStartDate}
                             required
