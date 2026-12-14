@@ -11,7 +11,6 @@ import {
   adminApi,
   UserSubscription,
   SubscriptionPlan,
-  PendingCountsResponse,
   ServiceRequest,
   User,
   AnalyticsResponse,
@@ -45,13 +44,6 @@ export default function AdminDashboard() {
     'pending' | 'subscriptions' | 'requests' | 'customers' | 'staff' | 'plans' | 'holidays' | 'feedback' | 'analytics'
   >('pending');
   const [showAdminChangePassword, setShowAdminChangePassword] = useState(false);
-
-  // Badge counts
-  const [counts, setCounts] = useState<PendingCountsResponse>({
-    payment_pending: 0,
-    skip_requests: 0,
-    total_pending: 0,
-  });
 
   const formatShiftName = (shifts?: string) => {
     if (!shifts) return 'Standard Meals';
@@ -199,8 +191,7 @@ export default function AdminDashboard() {
   const loadAll = async () => {
     setLoading(true);
     try {
-      const [countsRes, subsRes, reqRes, custRes, staffRes, plansRes, holidaysRes, analyticsRes] = await Promise.allSettled([
-        adminApi.getPendingCounts(),
+      const [subsRes, reqRes, custRes, staffRes, plansRes, holidaysRes, analyticsRes] = await Promise.allSettled([
         adminApi.getSubscriptions(),
         adminApi.getRequests(),
         adminApi.getCustomers(),
@@ -211,12 +202,6 @@ export default function AdminDashboard() {
       ]);
 
       const failed: string[] = [];
-      if (countsRes.status === 'fulfilled') {
-        setCounts(countsRes.value.data);
-      } else {
-        failed.push('Pending Counts');
-      }
-
       if (subsRes.status === 'fulfilled') {
         setSubscriptions(subsRes.value.data.subscriptions || []);
       } else {
@@ -508,6 +493,11 @@ export default function AdminDashboard() {
       Boolean(s.payment_record)
   );
 
+  // Keep the overview card and Payment Approvals tab on one source of truth.
+  // The subscriptions response contains the actual records displayed below,
+  // so its derived count cannot drift from the visible approval list.
+  const pendingPaymentCount = pendingPayments.length;
+
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8 space-y-4 sm:space-y-6 w-full max-w-full overflow-x-hidden">
       {/* Header & Excel Download */}
@@ -573,7 +563,7 @@ export default function AdminDashboard() {
         <button
           onClick={() => setActiveTab('pending')}
           className={`p-3.5 sm:p-4 rounded-3xl border text-left transition-all min-h-[44px] flex flex-col justify-between ${
-            counts.payment_pending > 0
+            pendingPaymentCount > 0
               ? 'bg-[#F7DE9D]/30 border-[#F7DE9D] ring-2 ring-[#F7DE9D]/40'
               : 'bg-white border-[#B0BE8C]/35'
           }`}
@@ -582,7 +572,7 @@ export default function AdminDashboard() {
             <span className="text-[10px] font-semibold leading-tight text-[#22222B] px-2 py-0.5 rounded-full bg-[#F7DE9D]">Payment Approvals</span>
             <CreditCard className="w-4 h-4 text-[#741B22] shrink-0" />
           </div>
-          <div className="text-xl sm:text-2xl font-semibold text-[#22222B] mt-1">{counts.payment_pending}</div>
+          <div className="text-xl sm:text-2xl font-semibold text-[#22222B] mt-1">{pendingPaymentCount}</div>
           <p className="text-[10px] text-slate-400 mt-0.5 truncate">Purchases awaiting approval</p>
         </button>
 
