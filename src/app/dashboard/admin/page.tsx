@@ -505,7 +505,7 @@ export default function AdminDashboard() {
     (s) =>
       s.payment_status === 'PENDING' &&
       s.status !== 'CANCELLED' &&
-      Boolean(s.payment_record?.uploaded_at)
+      Boolean(s.payment_record)
   );
 
   return (
@@ -702,9 +702,15 @@ export default function AdminDashboard() {
                         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           <span className="font-medium text-xs text-[#22222B]">Sub #{sub.id}</span>
                           <span className="text-xs text-slate-600">• Customer: <strong>{sub.user?.name}</strong> ({sub.user?.phone})</span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            Payment reported {sub.payment_record?.uploaded_at ? formatDateTimeDDMMYYYY(sub.payment_record.uploaded_at) : ''}
-                          </span>
+                          {sub.payment_record?.uploaded_at ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300">
+                              Customer confirmed payment {formatDateTimeDDMMYYYY(sub.payment_record.uploaded_at)}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 text-amber-900 border border-amber-300">
+                              Customer confirmation pending
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-slate-600 mt-0.5 break-words">
                           Plan: <strong className="text-[#22222B]">{sub.plan_snapshot_name || sub.plan?.name}</strong> × <strong>{sub.quantity || 1}</strong> • Amount: <strong className="text-[#741B22]">₹{sub.plan_snapshot_price?.toFixed(2)}</strong> • Meals: <strong className="text-[#741B22]">{formatShiftName(sub.selected_shifts || sub.plan_snapshot_shifts)}</strong>
@@ -1627,7 +1633,9 @@ export default function AdminDashboard() {
               ) : (
                 <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>The customer has not yet confirmed completing this payment.</span>
+                  <span>
+                    The customer has not confirmed payment in the app. You may still approve after independently verifying the transaction.
+                  </span>
                 </div>
               )}
             </div>
