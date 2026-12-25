@@ -1,5 +1,7 @@
 'use client';
 
+import { deliveryPincodeError, isDeliveryPincode } from '@/lib/delivery-pincodes';
+
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -66,6 +68,10 @@ export default function RegisterPage() {
 
     if (!/^\d{6}$/.test(trimmedPincode)) {
       setError('Please enter a valid 6-digit pincode.');
+      return;
+    }
+    if (!isDeliveryPincode(trimmedPincode)) {
+      setError(deliveryPincodeError);
       return;
     }
 

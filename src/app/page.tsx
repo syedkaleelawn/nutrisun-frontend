@@ -1,5 +1,7 @@
 'use client';
 
+import { deliveryPincodeError, isDeliveryPincode } from '@/lib/delivery-pincodes';
+
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -80,6 +82,10 @@ export default function EntryPage() {
 
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isDeliveryPincode(regPincode)) {
+      setError(deliveryPincodeError);
+      return;
+    }
     setError(null);
     setSuccess(null);
     setSubmitting(true);
