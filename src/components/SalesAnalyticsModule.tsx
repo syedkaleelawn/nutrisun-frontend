@@ -302,10 +302,10 @@ export default function SalesAnalyticsModule({ onNotification }: SalesAnalyticsM
         }
 
         seenPayments.add(payment.id);
-        const parsedTimestamp = Date.parse(payment.confirmed_at);
+        const parsedTimestamp = Date.parse(payment.sale_at || payment.confirmed_at);
         const timestamp = Number.isFinite(parsedTimestamp) ? parsedTimestamp : Date.parse(`${day.date}T00:00:00+05:30`);
         const date = Number.isFinite(timestamp)
-          ? formatDateDDMMYYYY(payment.confirmed_at)
+          ? formatDateDDMMYYYY(payment.sale_at || day.date)
           : formatDateDDMMYYYY(day.date);
 
         rows.push({

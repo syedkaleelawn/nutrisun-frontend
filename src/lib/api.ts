@@ -473,6 +473,7 @@ export interface PaymentRecordDetail {
   transaction_ref: string;
   created_at: string;
   confirmed_at: string;
+  sale_at?: string;
   confirmed_by: string;
   admin_notes: string;
 }
