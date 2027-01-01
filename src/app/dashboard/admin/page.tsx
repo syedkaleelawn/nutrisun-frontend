@@ -94,6 +94,14 @@ export default function AdminDashboard() {
   const [subscriptions, setSubscriptions] = useState<UserSubscription[]>([]);
   const [requests, setRequests] = useState<ServiceRequest[]>([]);
   const [customers, setCustomers] = useState<User[]>([]);
+  const [customerPage, setCustomerPage] = useState(1);
+  const customersPerPage = 50;
+  const customerPageCount = Math.max(1, Math.ceil(customers.length / customersPerPage));
+  const currentCustomerPage = Math.min(customerPage, customerPageCount);
+  const customerPageStart = (currentCustomerPage - 1) * customersPerPage;
+  const visibleCustomers = [...customers]
+    .sort((a, b) => b.id - a.id)
+    .slice(customerPageStart, customerPageStart + customersPerPage);
   const [staff, setStaff] = useState<User[]>([]);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [holidays, setHolidays] = useState<BusinessHoliday[]>([]);
@@ -1135,7 +1143,7 @@ export default function AdminDashboard() {
 
           {/* Mobile Cards View */}
           <div className="block md:hidden space-y-3">
-            {customers.map((c) => (
+            {visibleCustomers.map((c) => (
               <div key={c.id} className="glass-card rounded-2xl p-4 border border-[#B0BE8C]/35 shadow-xs space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="font-semibold text-sm text-[#22222B]">{c.name}</div>
@@ -1189,7 +1197,7 @@ export default function AdminDashboard() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#F3F5F4] text-[#22222B] font-medium border-b border-[#B0BE8C]/35">
                 <tr>
-                  <th className="p-3">ID</th>
+                  <th className="p-3" aria-sort="descending">ID</th>
                   <th className="p-3">Name</th>
                   <th className="p-3">Primary Number</th>
                   <th className="p-3">Secondary Number</th>
@@ -1200,7 +1208,7 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#B0BE8C]/20">
-                {customers.map((c) => (
+                {visibleCustomers.map((c) => (
                   <tr key={c.id} className="hover:bg-[#B0BE8C]/10 transition-colors">
                     <td className="p-3 font-medium">#{c.id}</td>
                     <td className="p-3 font-medium text-[#22222B]">{c.name}</td>
@@ -1243,6 +1251,28 @@ export default function AdminDashboard() {
               </tbody>
             </table>
           </div>
+          {customers.length === 0 ? (
+            <p className="text-sm text-slate-500">No customers found.</p>
+          ) : (
+            <nav aria-label="Customer directory pagination" className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              <span aria-live="polite">
+                {customerPageStart + 1}–{customerPageStart + visibleCustomers.length} of {customers.length} customers
+              </span>
+              <div className="flex items-center gap-2">
+                <button type="button" disabled={currentCustomerPage === 1}
+                  onClick={() => setCustomerPage(currentCustomerPage - 1)}
+                  className="min-h-11 rounded-xl border border-[#B0BE8C] px-3 disabled:opacity-50">
+                  Previous
+                </button>
+                <span>Page {currentCustomerPage} of {customerPageCount}</span>
+                <button type="button" disabled={currentCustomerPage === customerPageCount}
+                  onClick={() => setCustomerPage(currentCustomerPage + 1)}
+                  className="min-h-11 rounded-xl border border-[#B0BE8C] px-3 disabled:opacity-50">
+                  Next
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
       )}
 
