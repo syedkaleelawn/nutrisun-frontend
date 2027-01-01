@@ -776,7 +776,7 @@ export default function CustomerDashboard() {
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-[#B0BE8C]/30 -mx-3 px-3 sm:mx-0 sm:px-0">
         {[
           { id: 'overview', label: 'My Subscriptions' },
-          { id: 'schedule', label: 'Meal Schedule & Cancellations' },
+          { id: 'schedule', label: 'Meal Reschedule' },
           { id: 'plans', label: 'Available Plans (Buy)' },
           { id: 'requests', label: `Meal Cancellation History (${requests.length})` },
         ].map((t) => (
