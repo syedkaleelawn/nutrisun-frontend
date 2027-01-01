@@ -643,6 +643,8 @@ export const authApi = {
 };
 
 export const customerApi = {
+  addMeals: (data: { date: string; meal_slot: MealSlot; quantity: number }) =>
+    api.post<{ quantity: number; moved_from: Record<string, number> }>('/customer/meals/add', data),
   getPlans: () =>
     api.get<{ plans: SubscriptionPlan[] }>('/plans'),
   buyPlan: (plan_id: number, selected_shifts?: string, quantity = 1, start_dates?: Record<string, string>) =>

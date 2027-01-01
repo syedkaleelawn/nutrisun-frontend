@@ -15,6 +15,7 @@ import {
   UserSubscription,
   SubscriptionPlan,
   DailyMealLog,
+  MealSlot,
   ServiceRequest,
 } from '@/lib/api';
 import {
@@ -78,6 +79,11 @@ export default function CustomerDashboard() {
   const [subscriptions, setSubscriptions] = useState<UserSubscription[]>([]);
   const [availablePlans, setAvailablePlans] = useState<SubscriptionPlan[]>([]);
   const [meals, setMeals] = useState<DailyMealLog[]>([]);
+  const [additionDate, setAdditionDate] = useState('');
+  const [additionSlot, setAdditionSlot] = useState<MealSlot>('breakfast');
+  const [additionQuantity, setAdditionQuantity] = useState('1');
+  const [addingMeals, setAddingMeals] = useState(false);
+  const [additionError, setAdditionError] = useState('');
   const [requests, setRequests] = useState<ServiceRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [notification, setNotification] = useState<string | null>(null);
@@ -442,6 +448,33 @@ export default function CustomerDashboard() {
       .catch(() => { if (!cancelled) setDynamicQrUrl(''); });
     return () => { cancelled = true; };
   }, [activePaymentDetails]);
+
+  const handleAddMeals = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (addingMeals) return;
+    setAdditionError('');
+    const quantity = Number(additionQuantity);
+    if (!additionDate || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 2147483647) {
+      setAdditionError('Choose a date and enter a valid whole-number quantity.');
+      return;
+    }
+    setAddingMeals(true);
+    try {
+      const { data } = await customerApi.addMeals({ date: additionDate, meal_slot: additionSlot, quantity });
+      const sourceDates = Object.entries(data.moved_from).sort(([a], [b]) => b.localeCompare(a))
+        .map(([date, count]) => `${count} from ${formatDateDDMMYYYY(date)}`).join(', ');
+      setNotification(`${data.quantity} meal(s) moved to ${formatDateDDMMYYYY(additionDate)} (${sourceDates}).`);
+      setScheduleMonth(Number(additionDate.slice(5, 7)));
+      setScheduleYear(Number(additionDate.slice(0, 4)));
+      setAdditionQuantity('1');
+      await loadData(true);
+    } catch (error) {
+      const response = error as { response?: { data?: { error?: string } } };
+      setAdditionError(response.response?.data?.error || 'Could not confirm the change. Refresh your meal schedule before trying again.');
+    } finally {
+      setAddingMeals(false);
+    }
+  };
 
   const handleConfirmSkip = async () => {
     if (mealsToSkip.length === 0) return;
@@ -928,22 +961,13 @@ export default function CustomerDashboard() {
           <div className="glass-card rounded-3xl p-4 sm:p-5 border border-[#B0BE8C]/35 shadow-sm space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
-                <h2 className="text-base font-semibold text-[#22222B]">Meal Schedule & Cancellations</h2>
+                <h2 className="text-base font-semibold text-[#22222B]">Meal Schedule</h2>
                 <p className="text-xs text-slate-500 mt-1">
                   Every active meal is classified by its service time as delivered or scheduled. Cancelled source entries are excluded.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-end gap-3">
-                <button
-                  type="button"
-                  onClick={openCancellationModal}
-                  disabled={cancellableMealsInSelectedMonth.length === 0}
-                  className="min-h-[44px] rounded-xl bg-[#B92F25] px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#741B22] disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  Cancel Meals
-                </button>
-
                 <label className="space-y-1">
                   <span className="block text-[10px] font-semibold tracking-wider text-slate-500">Month</span>
                   <select
@@ -975,9 +999,48 @@ export default function CustomerDashboard() {
               </div>
             </div>
 
-            <p className="text-[11px] font-medium text-slate-600">
-              Use the single Cancel Meals button to choose the delivery date, meal type, and quantity.
-            </p>
+            <section aria-labelledby="meal-reschedule-heading" className="space-y-4 border-t border-[#B0BE8C]/35 pt-4">
+              <h3 id="meal-reschedule-heading" className="text-sm font-semibold text-[#22222B]">Meal Reschedule</h3>
+              <button
+                type="button"
+                onClick={openCancellationModal}
+                disabled={cancellableMealsInSelectedMonth.length === 0}
+                className="min-h-11 rounded-xl bg-[#B92F25] px-4 text-xs font-semibold text-white disabled:opacity-45"
+              >
+                Cancel Meals
+              </button>
+              <form onSubmit={handleAddMeals} className="space-y-3">
+                <h4 className="text-sm font-medium text-[#22222B]">Add Meals</h4>
+                <p className="text-xs text-slate-600">Move meals of the same type from your latest scheduled dates to an earlier date.</p>
+                <fieldset disabled={addingMeals} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+                  <label className="space-y-1 text-xs">
+                    <span>Delivery date</span>
+                    <DateInput required value={additionDate} min={new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })}
+                      onChange={(event) => setAdditionDate(event.target.value)}
+                      className="min-h-11 w-full rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-sm" />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span>Meal type</span>
+                    <select value={additionSlot} onChange={(event) => setAdditionSlot(event.target.value as MealSlot)}
+                      className="block min-h-11 w-full rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-sm">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="dinner">Dinner</option>
+                    </select>
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span>Quantity</span>
+                    <input type="number" min={1} step={1} required value={additionQuantity}
+                      onChange={(event) => setAdditionQuantity(event.target.value)}
+                      className="block min-h-11 w-full rounded-xl border border-[#B0BE8C]/50 bg-white px-3 text-sm" />
+                  </label>
+                  <button type="submit" className="min-h-11 rounded-xl bg-[#B0BE8C] px-4 text-xs font-semibold text-[#22222B] disabled:opacity-45">
+                    {addingMeals ? 'Adding…' : 'Add Meals'}
+                  </button>
+                </fieldset>
+                {additionError && <p role="alert" className="text-xs text-[#B92F25]">{additionError}</p>}
+              </form>
+            </section>
           </div>
 
           <div className="glass-card rounded-3xl border border-[#B0BE8C]/35 shadow-sm overflow-hidden">
