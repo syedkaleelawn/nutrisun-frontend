@@ -1012,6 +1012,7 @@ export default function CustomerDashboard() {
               <form onSubmit={handleAddMeals} className="space-y-3">
                 <h4 className="text-sm font-medium text-[#22222B]">Add Meals</h4>
                 <p className="text-xs text-slate-600">Move meals of the same type from your latest scheduled dates to an earlier date.</p>
+                <p className="text-xs text-slate-600">Add meals before midnight at the start of the delivery day for breakfast and lunch, or before noon on the delivery day for dinner (IST).</p>
                 <fieldset disabled={addingMeals} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
                   <label className="space-y-1 text-xs">
                     <span>Delivery date</span>
